@@ -223,14 +223,18 @@
         (format t "~%--- Check Complete ---~%")
         (format t "Total: ~d | Alive: ~d | Dead: ~d~%" total (length alive-items) (- total (length alive-items)))
 
-        ;; 4. Run fingerprinting on alive items if requested
+        ;; 4. Run fingerprinting on alive items if requested.
+        ;;    Use skip-if-exists so re-running on the same output file
+        ;;    (via -i output.xlsx --fingerprint -o output.xlsx) skips
+        ;;    already-fingerprinted items and only processes new ones.
         (when (and fingerprint alive-items)
           (when proxy-url
             (format t "[FINGERPRINT] Using proxy: ~a~%" proxy-url))
           (m3u-fingerprint:enrich-items alive-items
                                          :workers (min 2 workers)
                                          :timeout (max 10 timeout)
-                                         :proxy-url proxy-url))
+                                         :proxy-url proxy-url
+                                         :skip-if-exists t))
 
         ;; 5. Output results based on context
         (if output

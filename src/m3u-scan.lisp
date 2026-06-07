@@ -221,11 +221,13 @@
           (format t "  ~a~%" (m3u-data:item-uri item))))
 
       ;; Run ffprobe fingerprinting on alive items
+      ;; skip-if-exists: avoids re-fingerprinting items from previous runs
       (when (and fingerprint alive-items)
         (m3u-fingerprint:enrich-items alive-items
                                        :workers fingerprint-workers
                                        :timeout fingerprint-timeout
-                                       :proxy-url fingerprint-proxy))
+                                       :proxy-url fingerprint-proxy
+                                       :skip-if-exists t))
 
       (values alive-items dead-uris))))
 
