@@ -129,8 +129,13 @@
 ;;; Item enrichment
 ;;; ==========================================
 
-(defun fingerprint-item (item &key (timeout 10))
+(defun fingerprint-item (item &key (timeout 10) proxy-url)
   "Run ffprobe on ITEM's URI and populate its attributes with stream metadata.
+
+   PROXY-URL: if provided, transform the item's URI through this proxy
+     before running ffprobe (e.g., strip://239.1.1.1:5000 →
+     http://proxy:7088/udp/239.1.1.1:5000). The original URI stored
+     in the item is NOT modified.
 
    Stores the following attributes on the playlist-item:
      - fingerprint: base64-encoded ffprobe JSON (compact, portable)
@@ -141,7 +146,11 @@
      - audio-codec, audio-channels, audio-bitrate: audio details
 
    Returns ITEM (modified in place)."
-  (let* ((info (get-stream-info (m3u-data:item-uri item) :timeout timeout))
+  (let* ((probe-uri (if proxy-url
+                        (m3u-data:transform-uri (m3u-data:item-uri item)
+                                                :server-url proxy-url)
+                        (m3u-data:item-uri item)))
+         (info (get-stream-info probe-uri :timeout timeout))
          (attrs (m3u-data:item-attributes item)))
     ;; Store raw and base64 fingerprint
     (multiple-value-bind (fingerprint raw-json) (compute-fingerprint info)
@@ -183,12 +192,18 @@
         (setf (gethash "fingerprint-error" attrs) (format nil "~a" err))))
     item))
 
-(defun enrich-items (items &key (timeout 10) (workers 2))
+(defun enrich-items (items &key (timeout 10) (workers 2) proxy-url)
   "Run fingerprint-item on a list of playlist-items concurrently.
-   Returns the items (modified in place). Only processes HTTP/HTTPS URIs."
+   If PROXY-URL is set, URIs are transformed through the proxy before
+   ffprobe is called (the original URI stored in the item is unchanged).
+   Returns the items (modified in place). Only processes HTTP/HTTPS URIs
+   (or URIs that can be transformed into HTTP via proxy-url)."
   (let ((to-process (remove-if-not
                      (lambda (item)
-                       (let ((uri (m3u-data:item-uri item)))
+                       (let ((uri (if proxy-url
+                                      (m3u-data:transform-uri (m3u-data:item-uri item)
+                                                              :server-url proxy-url)
+                                      (m3u-data:item-uri item))))
                          (or (uiop:string-prefix-p "http://" uri)
                              (uiop:string-prefix-p "https://" uri))))
                      items)))
@@ -202,7 +217,8 @@
                  (lock (bordeaux-threads:make-lock "fingerprint-lock")))
              (lparallel:pmap 'vector
                              (lambda (item)
-                               (fingerprint-item item :timeout timeout)
+                               (fingerprint-item item :timeout timeout
+                                                      :proxy-url proxy-url)
                                (bordeaux-threads:with-lock-held (lock)
                                  (incf done)
                                  (when (zerop (mod done (max 1 (min 20 (floor total 5)))))

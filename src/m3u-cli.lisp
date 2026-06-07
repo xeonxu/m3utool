@@ -178,7 +178,11 @@
    (clingon:make-option :boolean/true
                         :description "Get stream fingerprint via ffprobe for each alive channel"
                         :long-name "fingerprint"
-                        :key :fingerprint)))
+                        :key :fingerprint)
+   (clingon:make-option :string
+                        :description "Proxy server URL for multicast-to-unicast conversion when fingerprinting (e.g., http://192.168.0.5:7088/udp/)"
+                        :short-name #\P :long-name "proxy"
+                        :key :proxy)))
 
 ;; --- Define check handler ---
 (defun check/handler (cmd)
@@ -187,7 +191,8 @@
         (output (clingon:getopt cmd :output))
         (timeout (clingon:getopt cmd :timeout))
         (workers (clingon:getopt cmd :workers))
-        (fingerprint (clingon:getopt cmd :fingerprint)))
+        (fingerprint (clingon:getopt cmd :fingerprint))
+        (proxy-url (clingon:getopt cmd :proxy)))
 
     ;; 1. Mutual exclusion validation
     (when (and input url-str)
@@ -220,9 +225,12 @@
 
         ;; 4. Run fingerprinting on alive items if requested
         (when (and fingerprint alive-items)
+          (when proxy-url
+            (format t "[FINGERPRINT] Using proxy: ~a~%" proxy-url))
           (m3u-fingerprint:enrich-items alive-items
                                          :workers (min 2 workers)
-                                         :timeout (max 10 timeout)))
+                                         :timeout (max 10 timeout)
+                                         :proxy-url proxy-url))
 
         ;; 5. Output results based on context
         (if output
@@ -427,6 +435,7 @@
                                :stream-check-p (not no-stream-check)
                                :verbose verbose
                                :fingerprint fingerprint
+                               :fingerprint-proxy proxy-url
                                :database-path db
                                :sheet-name sheet))))
 

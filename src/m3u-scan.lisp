@@ -167,7 +167,8 @@
 
 (defun scan-network (uris &key (threads 2) (timeout 5)
                           stream-check-p verbose fingerprint
-                          (fingerprint-workers 2) (fingerprint-timeout 10))
+                          (fingerprint-workers 2) (fingerprint-timeout 10)
+                          fingerprint-proxy)
   "Scan a list of URIs for alive streams using concurrent HTTP checks.
 
    STREAM-CHECK-P: passed to check-uri-alive-p.
@@ -223,7 +224,8 @@
       (when (and fingerprint alive-items)
         (m3u-fingerprint:enrich-items alive-items
                                        :workers fingerprint-workers
-                                       :timeout fingerprint-timeout))
+                                       :timeout fingerprint-timeout
+                                       :proxy-url fingerprint-proxy))
 
       (values alive-items dead-uris))))
 
@@ -236,6 +238,7 @@
                            (threads 2) (timeout 5)
                            stream-check-p verbose
                            fingerprint (fingerprint-workers 2) (fingerprint-timeout 10)
+                           fingerprint-proxy
                            database-path sheet-name)
   "Scan a network range and save alive items to a file, optionally merging into a database.
 
@@ -262,7 +265,8 @@
                             :verbose verbose
                             :fingerprint fingerprint
                             :fingerprint-workers fingerprint-workers
-                            :fingerprint-timeout fingerprint-timeout)
+                            :fingerprint-timeout fingerprint-timeout
+                            :fingerprint-proxy fingerprint-proxy)
 
       (declare (ignore dead-uris))
 
