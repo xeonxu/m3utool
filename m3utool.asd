@@ -18,7 +18,7 @@
                "bordeaux-threads"
                "hunchentoot"
                "swank"
-               "slynk")
+               "slynk" "cl-json" "cl-base64")
   :components ((:module "src"
                 :components
                         ((:file "version")
@@ -26,6 +26,7 @@
                          (:file "m3u-data")
                          (:file "m3u-xlsx")
                          (:file "m3u-check")
+                         (:file "m3u-fingerprint")
                          (:file "m3u-scan")
                          (:file "m3u-server")
                          (:file "m3u-cli"))))

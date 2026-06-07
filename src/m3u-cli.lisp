@@ -351,7 +351,11 @@
    (clingon:make-option :boolean/true
                         :description "Verbose output: print HTTP status for each scanned URI"
                         :short-name #\v :long-name "verbose"
-                        :key :verbose)))
+                        :key :verbose)
+   (clingon:make-option :boolean/true
+                        :description "Get stream fingerprint via ffprobe for each alive channel"
+                        :long-name "fingerprint"
+                        :key :fingerprint)))
 
 ;; --- Define scan handler ---
 (defun scan/handler (cmd)
@@ -368,7 +372,8 @@
         (timeout (clingon:getopt cmd :timeout))
         (workers (clingon:getopt cmd :workers))
         (no-stream-check (clingon:getopt cmd :no-stream-check))
-        (verbose (clingon:getopt cmd :verbose)))
+        (verbose (clingon:getopt cmd :verbose))
+        (fingerprint (clingon:getopt cmd :fingerprint)))
 
     ;; 1. Construct IP range spec
     (let ((ip-spec
@@ -389,6 +394,7 @@
         (format t "  Template:     ~a~%" template))
       (format t "  Timeout:      ~ds | Workers: ~d~%" timeout workers)
       (format t "  Stream check: ~a~%" (if no-stream-check "disabled (header-only)" "enabled (8KB read)"))
+      (format t "  Fingerprint:  ~a~%" (if fingerprint "enabled (ffprobe)" "disabled"))
       (format t "  Verbose:      ~a~%" (if verbose "yes" "no"))
       (format t "  Output:       ~a~%" output)
       (when db (format t "  Merge DB:     ~a (sheet: ~a)~%" db (or sheet "default")))
@@ -403,6 +409,7 @@
                                :timeout timeout
                                :stream-check-p (not no-stream-check)
                                :verbose verbose
+                               :fingerprint fingerprint
                                :database-path db
                                :sheet-name sheet))))
 

@@ -166,12 +166,14 @@
 ;; ==========================================
 
 (defun scan-network (uris &key (threads 2) (timeout 5)
-                          stream-check-p verbose)
+                          stream-check-p verbose fingerprint
+                          (fingerprint-workers 2) (fingerprint-timeout 10))
   "Scan a list of URIs for alive streams using concurrent HTTP checks.
 
-   STREAM-CHECK-P: passed to check-uri-alive-p. T by default, reads up to
-     8KB of response body to confirm stream data is really flowing.
+   STREAM-CHECK-P: passed to check-uri-alive-p.
    VERBOSE: when T, prints per-URI HTTP status details.
+   FINGERPRINT: when T, runs ffprobe on each alive stream to extract
+     video/audio metadata and compute a base64 fingerprint.
 
    Returns two values:
      alive-items: list of playlist-item objects for alive streams
@@ -217,6 +219,12 @@
         (dolist (item alive-items)
           (format t "  ~a~%" (m3u-data:item-uri item))))
 
+      ;; Run ffprobe fingerprinting on alive items
+      (when (and fingerprint alive-items)
+        (m3u-fingerprint:enrich-items alive-items
+                                       :workers fingerprint-workers
+                                       :timeout fingerprint-timeout))
+
       (values alive-items dead-uris))))
 
 ;; ==========================================
@@ -227,6 +235,7 @@
                       &key (proto "rtp") template proxy-url
                            (threads 2) (timeout 5)
                            stream-check-p verbose
+                           fingerprint (fingerprint-workers 2) (fingerprint-timeout 10)
                            database-path sheet-name)
   "Scan a network range and save alive items to a file, optionally merging into a database.
 
@@ -236,6 +245,9 @@
      proto, template:     URI generation parameters (see generate-scan-uris)
      proxy-url:           Proxy server URL for multicast scanning
      threads, timeout:    Scan parameters (default: 2 threads, 5s timeout)
+     fingerprint:         If T, run ffprobe on each alive stream for metadata
+     fingerprint-workers: Concurrency for ffprobe (default: 2)
+     fingerprint-timeout: ffprobe analysis timeout in seconds (default: 10)
      database-path:       If provided, merge results into this XLSX database
      sheet-name:          Target sheet name for merge"
   ;; 1. Generate URIs
@@ -247,7 +259,10 @@
     (multiple-value-bind (alive-items dead-uris)
         (scan-network uris :threads threads :timeout timeout
                             :stream-check-p stream-check-p
-                            :verbose verbose)
+                            :verbose verbose
+                            :fingerprint fingerprint
+                            :fingerprint-workers fingerprint-workers
+                            :fingerprint-timeout fingerprint-timeout)
 
       (declare (ignore dead-uris))
 
