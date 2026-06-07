@@ -129,13 +129,11 @@
 ;;; Item enrichment
 ;;; ==========================================
 
-(defun fingerprint-item (item &key (timeout 10) proxy-url)
+(defun fingerprint-item (item &key (timeout 10) proxy-url skip-if-exists)
   "Run ffprobe on ITEM's URI and populate its attributes with stream metadata.
 
-   PROXY-URL: if provided, transform the item's URI through this proxy
-     before running ffprobe (e.g., strip://239.1.1.1:5000 →
-     http://proxy:7088/udp/239.1.1.1:5000). The original URI stored
-     in the item is NOT modified.
+   PROXY-URL: if set, transform URI through this proxy before ffprobe.
+   SKIP-IF-EXISTS: if T, skip items that already have fingerprint data.
 
    Stores the following attributes on the playlist-item:
      - fingerprint: base64-encoded ffprobe JSON (compact, portable)
@@ -146,12 +144,14 @@
      - audio-codec, audio-channels, audio-bitrate: audio details
 
    Returns ITEM (modified in place)."
-  (let* ((probe-uri (if proxy-url
-                        (m3u-data:transform-uri (m3u-data:item-uri item)
-                                                :server-url proxy-url)
-                        (m3u-data:item-uri item)))
-         (info (get-stream-info probe-uri :timeout timeout))
-         (attrs (m3u-data:item-attributes item)))
+  (let ((attrs (m3u-data:item-attributes item)))
+    (when (and skip-if-exists (gethash "fingerprint" attrs))
+      (return-from fingerprint-item item))
+    (let* ((probe-uri (if proxy-url
+                          (m3u-data:transform-uri (m3u-data:item-uri item)
+                                                  :server-url proxy-url)
+                          (m3u-data:item-uri item)))
+           (info (get-stream-info probe-uri :timeout timeout)))
     ;; Store raw and base64 fingerprint
     (multiple-value-bind (fingerprint raw-json) (compute-fingerprint info)
       (when fingerprint
@@ -190,14 +190,11 @@
     (let ((err (getf info :error)))
       (when err
         (setf (gethash "fingerprint-error" attrs) (format nil "~a" err))))
-    item))
+    item)))
 
-(defun enrich-items (items &key (timeout 10) (workers 2) proxy-url)
+(defun enrich-items (items &key (timeout 10) (workers 2) proxy-url skip-if-exists)
   "Run fingerprint-item on a list of playlist-items concurrently.
-   If PROXY-URL is set, URIs are transformed through the proxy before
-   ffprobe is called (the original URI stored in the item is unchanged).
-   Returns the items (modified in place). Only processes HTTP/HTTPS URIs
-   (or URIs that can be transformed into HTTP via proxy-url)."
+   Returns the items (modified in place). Only processes HTTP/HTTPS URIs."
   (let ((to-process (remove-if-not
                      (lambda (item)
                        (let ((uri (if proxy-url
@@ -217,8 +214,7 @@
                  (lock (bordeaux-threads:make-lock "fingerprint-lock")))
              (lparallel:pmap 'vector
                              (lambda (item)
-                               (fingerprint-item item :timeout timeout
-                                                      :proxy-url proxy-url)
+                               (fingerprint-item item :timeout timeout :proxy-url proxy-url :skip-if-exists skip-if-exists)
                                (bordeaux-threads:with-lock-held (lock)
                                  (incf done)
                                  (when (zerop (mod done (max 1 (min 20 (floor total 5)))))
