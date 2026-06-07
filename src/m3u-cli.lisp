@@ -164,7 +164,7 @@
                         :short-name #\u :long-name "url"
                         :key :url)
    (clingon:make-option :string
-                        :description "Output M3U file for alive items (optional if using --url)"
+                        :description "Output file for alive items (.m3u or .xlsx)"
                         :short-name #\o :long-name "output"
                         :key :output)
    (clingon:make-option :integer
@@ -174,7 +174,11 @@
    (clingon:make-option :integer
                         :description "Number of concurrent threads"
                         :short-name #\w :long-name "workers"
-                        :key :workers :initial-value 20)))
+                        :key :workers :initial-value 20)
+   (clingon:make-option :boolean/true
+                        :description "Get stream fingerprint via ffprobe for each alive channel"
+                        :long-name "fingerprint"
+                        :key :fingerprint)))
 
 ;; --- Define check handler ---
 (defun check/handler (cmd)
@@ -182,7 +186,8 @@
         (url-str (clingon:getopt cmd :url))
         (output (clingon:getopt cmd :output))
         (timeout (clingon:getopt cmd :timeout))
-        (workers (clingon:getopt cmd :workers)))
+        (workers (clingon:getopt cmd :workers))
+        (fingerprint (clingon:getopt cmd :fingerprint)))
 
     ;; 1. Mutual exclusion validation
     (when (and input url-str)
@@ -196,8 +201,8 @@
     (let ((items nil))
       (if input
           (progn
-            (format t "Parsing M3U file: ~a~%" input)
-            (setf items (m3u-data::parse-m3u-file input)))
+            (format t "Loading items from: ~a~%" input)
+            (setf items (load-items input)))
           (progn
             (format t "Using manually provided URLs...~%")
             (let ((urls (str:split "," url-str :omit-nulls t)))
@@ -213,11 +218,21 @@
         (format t "~%--- Check Complete ---~%")
         (format t "Total: ~d | Alive: ~d | Dead: ~d~%" total (length alive-items) (- total (length alive-items)))
 
-        ;; 4. Output results based on context
+        ;; 4. Run fingerprinting on alive items if requested
+        (when (and fingerprint alive-items)
+          (m3u-fingerprint:enrich-items alive-items
+                                         :workers (min 2 workers)
+                                         :timeout (max 10 timeout)))
+
+        ;; 5. Output results based on context
         (if output
-            (progn
-              (m3u-data::items-to-m3u alive-items output)
-              (format t "Saved alive items to ~a.~%" output))
+            (if (m3u-file-p output)
+                (progn
+                  (m3u-data::items-to-m3u alive-items output)
+                  (format t "Saved ~d alive items to ~a.~%" (length alive-items) output))
+                (progn
+                  (m3u-xlsx:write-xlsx-items alive-items output)
+                  (format t "Saved ~d alive items to ~a.~%" (length alive-items) output)))
             (progn
               (format t "~%[Alive URLs]~%")
               (dolist (item alive-items)
@@ -227,7 +242,9 @@
 (defun check/command ()
   (clingon:make-command
    :name "check"
-   :description "Scan URIs and remove dead links"
+   :description "Check URI liveness and optionally get stream fingerprints"
+   :examples '(("Check M3U playlist" . "m3utool check -i playlist.m3u -o alive.m3u")
+               ("Check and fingerprint" . "m3utool check -i playlist.m3u --fingerprint -o enriched.xlsx"))
    :options (check/options)
    :handler #'check/handler))
 
