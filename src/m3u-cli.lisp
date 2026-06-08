@@ -64,7 +64,9 @@
    (clingon:make-option :string :description "Change proxy address to the new server address (e.g., http://192.168.1.1:8080/udp/). It also implemented the strip function." :short-name #\S :long-name "server-url" :key :server-url)
    (clingon:make-option :string :description "Sheet name to read from input XLSX (default: first sheet)" :long-name "sheet" :key :sheet)
    (clingon:make-option :string :description "Sheet name to write to output XLSX (default: Channel List)" :long-name "output-sheet" :key :output-sheet)
-   (clingon:make-option :boolean/true :description "List all sheet names in the input XLSX and exit" :long-name "list-sheets" :key :list-sheets)))
+   (clingon:make-option :boolean/true :description "List all sheet names in the input XLSX and exit" :long-name "list-sheets" :key :list-sheets)
+   (clingon:make-option :boolean/true :description "Get stream fingerprint via ffprobe for items without fingerprint" :long-name "fingerprint" :key :fingerprint)
+   (clingon:make-option :string :description "Proxy URL used only for fingerprint scanning (does not modify output URIs)" :long-name "fingerprint-proxy" :key :fingerprint-proxy)))
 
 ;; --- Define convert handler ---
 (defun convert/handler (cmd)
@@ -74,7 +76,9 @@
         (server-url (clingon:getopt cmd :server-url))
         (sheet-name (clingon:getopt cmd :sheet))
         (output-sheet (clingon:getopt cmd :output-sheet))
-        (list-sheets (clingon:getopt cmd :list-sheets)))
+        (list-sheets (clingon:getopt cmd :list-sheets))
+        (fingerprint (clingon:getopt cmd :fingerprint))
+        (fingerprint-proxy (clingon:getopt cmd :fingerprint-proxy)))
 
     ;; --list-sheets flag: print sheet names and exit
     (when list-sheets
@@ -98,6 +102,15 @@
                                         :strip-proxy strip-proxy
                                         :server-url server-url))))
 
+      ;; Optional: supplement fingerprints for items that don't have one
+      (when fingerprint
+        (when fingerprint-proxy
+          (format t "[FINGERPRINT] Using proxy: ~a~%" fingerprint-proxy))
+        (m3u-fingerprint:enrich-items items
+                                       :workers 2 :timeout 10
+                                       :proxy-url fingerprint-proxy
+                                       :skip-if-exists t))
+
       (save-items items output-path :sheet-name output-sheet))))
 
 ;; --- Define convert command ---
@@ -118,14 +131,16 @@
    (clingon:make-option :string :description "Input file with new channels (.m3u or .xlsx)" :short-name #\i :long-name "input" :key :input :required t)
    (clingon:make-option :string :description "Target Core Database (.xlsx)" :short-name #\d :long-name "database" :key :db :required t)
    (clingon:make-option :string :description "Target Sheet Name (Optional)" :short-name #\s :long-name "sheet" :key :sheet)
-   (clingon:make-option :string :description "Sheet name to read from input file (default: first sheet)" :long-name "input-sheet" :key :input-sheet)))
+   (clingon:make-option :string :description "Sheet name to read from input file (default: first sheet)" :long-name "input-sheet" :key :input-sheet)
+   (clingon:make-option :boolean/true :description "Use title-based matching (default: fingerprint-first)" :long-name "by-title" :key :by-title)))
 
 ;; --- Define update handler ---
 (defun update/handler (cmd)
   (let ((input-path (clingon:getopt cmd :input))
         (db-path (clingon:getopt cmd :db))
         (sheet-name (clingon:getopt cmd :sheet))
-        (input-sheet (clingon:getopt cmd :input-sheet)))
+        (input-sheet (clingon:getopt cmd :input-sheet))
+        (by-title (clingon:getopt cmd :by-title)))
 
     (format t "Updating database ~a with items from ~a...~%" db-path input-path)
 
@@ -136,7 +151,7 @@
                                nil))
            ;; Perform the core merge algorithm
            (merged-items (if existing-items
-                             (m3u-data:merge-items existing-items new-items)
+                             (m3u-data:merge-items existing-items new-items :by-title by-title)
                              new-items)))
 
       ;; Force saving as XLSX since it's an update operation on the core DB

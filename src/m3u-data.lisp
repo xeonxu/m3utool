@@ -220,23 +220,38 @@
                        clean-value)))))
     item))
 
-(defun merge-items (existing-items new-items)
-  "Merge NEW-ITEMS into EXISTING-ITEMS using 'Title' as the primary key.
+(defun merge-items (existing-items new-items &key by-title)
+  "Merge NEW-ITEMS into EXISTING-ITEMS using fingerprint or Title as key.
+
+   Default strategy (BY-TITLE is NIL): fingerprint-first.
+     - If both items have fingerprint attributes and they match, merge.
+     - Otherwise fall back to title matching.
+   When BY-TITLE is T: use only title matching (original behavior).
+
    If a channel exists but has a different URI, append the new URI into
-   the attributes (e.g., as 'uri-2', 'uri-3').
-   If the channel and URI are completely identical, ignore the duplicate."
+   the attributes (e.g., as 'uri-2', 'uri-3')."
   (let ((item-map (make-hash-table :test 'equal))
+        (fp-map (make-hash-table :test 'equal))
         (result '()))
 
-    ;; 1. Index existing items and preserve their original order
+    ;; 1. Index existing items by title; also by fingerprint if available
     (dolist (item existing-items)
       (setf (gethash (item-title item) item-map) item)
+      ;; Index by fingerprint for fingerprint-first matching
+      (let ((fp (gethash "fingerprint" (item-attributes item))))
+        (when (and fp (not by-title))
+          (setf (gethash fp fp-map) item)))
       (push item result))
     (setf result (nreverse result))
 
     ;; 2. Process new items for merging
     (dolist (new-item new-items)
-      (let ((existing (gethash (item-title new-item) item-map)))
+      ;; Try fingerprint match first (unless by-title)
+      (let* ((new-fp (unless by-title
+                      (gethash "fingerprint" (item-attributes new-item))))
+             (existing (or (when new-fp
+                            (gethash new-fp fp-map))
+                          (gethash (item-title new-item) item-map))))
         (if existing
             ;; Case A: Channel exists, check if URI is a new alternative source
             (let ((new-uri (item-uri new-item))
