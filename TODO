@@ -11,6 +11,14 @@
 * TODO Use different sheets to store channels from different areas.
 * TODO EPG and logo store in different sheets for common use.
 * DONE Add Scan subcommand to scan available channels by providing address ranges. Support multicast and unicast.
+  Also supports -i for scanning URIs from input files (absorbs check command).
 - State "DONE"       from "TODO"       [2026-06-07 Sun 21:00]
-* TODO Support to use ffmpeg to fetch video information from channel stream.
-* TODO Try to use stream info hash to identify different channels.
+* DONE Support to use ffmpeg to fetch video information from channel stream.
+- State "DONE"       from "TODO"       [2026-06-08 Sun 12:00]
+  SHA256 fingerprint from ffprobe JSON via ironclad.
+* DONE Try to use stream info hash to identify different channels.
+- State "DONE"       from "TODO"       [2026-06-08 Sun 12:00]
+  Fingerprint-first matching in update, with --by-title fallback switch.
+* TODO 废弃 check 命令，将指定列表的存活检测和指纹获取放到scan 命令中。scan 提供 -i 选项指定输入列表文件。
+* TODO convert 命令中，增加为没有指纹的条目补充指纹的开关选项。扫描指纹时，可以单独指定代理地址，该代理地址只用于扫描指纹，不影响转换后的结果。便于为其他人制作播放列表。
+* TODO update 命令中，优先使用指纹进行匹配，只有当原数据没有指纹提供时，才使用名称匹配。同时，提供优先名称匹配的开关。
