@@ -18,7 +18,7 @@
                "bordeaux-threads"
                "hunchentoot"
                "swank"
-               "slynk" "cl-json" "cl-base64")
+               "slynk" "cl-json" "ironclad")
   :components ((:module "src"
                 :components
                         ((:file "version")

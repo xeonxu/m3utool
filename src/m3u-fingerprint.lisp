@@ -1,5 +1,5 @@
 (eval-when (:load-toplevel :compile-toplevel :execute)
-  (ql:quickload '(:cl-json :cl-base64)))
+  (ql:quickload '(:cl-json :ironclad)))
 
 (defpackage :m3u-fingerprint
   (:use :cl)
@@ -116,13 +116,17 @@
 ;;; ==========================================
 
 (defun compute-fingerprint (stream-info-plist)
-  "Compute a base64-encoded fingerprint from stream info.
+  "Compute a SHA256 fingerprint from stream info.
    Uses the raw ffprobe JSON as the canonical representation,
-   then base64-encodes it for compact, portable storage.
-   Returns (values base64-fingerprint raw-json-string)."
+   then SHA256-hashes it for a fixed 64-char hex fingerprint.
+   The raw JSON is still preserved separately as fingerprint-raw.
+   Returns (values sha256-hex-fingerprint raw-json-string)."
   (let ((raw-json (getf stream-info-plist :raw-json)))
     (if raw-json
-        (values (cl-base64:string-to-base64-string raw-json) raw-json)
+        (values (ironclad:byte-array-to-hex-string
+                 (ironclad:digest-sequence :sha256
+                   (ironclad:ascii-string-to-byte-array raw-json)))
+                raw-json)
         (values nil nil))))
 
 ;;; ==========================================
