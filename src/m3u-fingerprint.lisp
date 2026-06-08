@@ -196,9 +196,10 @@
         (setf (gethash "fingerprint-error" attrs) (format nil "~a" err))))
     item)))
 
-(defun enrich-items (items &key (timeout 10) (workers 2) proxy-url skip-if-exists)
+(defun enrich-items (items &key (timeout 10) (workers 2) proxy-url skip-if-exists output-path)
   "Run fingerprint-item on a list of playlist-items concurrently.
-   Returns the items (modified in place). Only processes HTTP/HTTPS URIs."
+   If OUTPUT-PATH is set, saves items after EACH fingerprint completes
+   to prevent data loss on crash. Returns the items (modified in place)."
   (let ((to-process (remove-if-not
                      (lambda (item)
                        (let ((uri (if proxy-url
@@ -221,6 +222,15 @@
                                (fingerprint-item item :timeout timeout :proxy-url proxy-url :skip-if-exists skip-if-exists)
                                (bordeaux-threads:with-lock-held (lock)
                                  (incf done)
+                                 ;; Incremental save after EACH fingerprint to preserve progress
+                                 (when output-path
+                                   (handler-case
+                                       (if (or (string= (pathname-type (pathname output-path)) "xlsx")
+                                               (string= (pathname-type (pathname output-path)) "xls"))
+                                           (m3u-xlsx:write-xlsx-items items output-path)
+                                           (m3u-data:save-items-to-m3u items output-path))
+                                     (error ()
+                                       (format t "[FINGERPRINT] Save failed, continuing...~%"))))
                                  (when (zerop (mod done (max 1 (min 20 (floor total 5)))))
                                    (format t "[FINGERPRINT] ~d/~d done~%" done total)))
                                item)

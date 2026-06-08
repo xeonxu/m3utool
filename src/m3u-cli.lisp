@@ -109,7 +109,8 @@
         (m3u-fingerprint:enrich-items items
                                        :workers 2 :timeout 10
                                        :proxy-url fingerprint-proxy
-                                       :skip-if-exists t))
+                                       :skip-if-exists t
+                                             :output-path output))
 
       (save-items items output-path :sheet-name output-sheet))))
 
@@ -249,7 +250,8 @@
                                         :workers (min 2 workers)
                                         :timeout (max 10 timeout)
                                         :proxy-url proxy-url
-                                        :skip-if-exists t))
+                                        :skip-if-exists t
+                                             :output-path output))
 
         ;; 5. Output results based on context
         (if output
@@ -463,7 +465,8 @@
                                             :workers (min 2 workers)
                                             :timeout (max 10 timeout)
                                             :proxy-url proxy-url
-                                            :skip-if-exists t))
+                                            :skip-if-exists t
+                                             :output-path output))
             (if output
                 (progn (save-items alive-items output)
                        (format t "Saved ~d alive items to ~a~%" (length alive-items) output))
