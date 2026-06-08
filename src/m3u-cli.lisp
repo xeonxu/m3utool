@@ -566,8 +566,7 @@
                        (check/command)
                        (scan/command)
                        (server/command))))
-
+)
 (defun main (&optional arguments)
   (let ((app (top-level/command)))
     (clingon:run app arguments)))
-)
