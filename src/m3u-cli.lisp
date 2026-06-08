@@ -248,7 +248,7 @@
             (progn
               (format t "~%[Alive URLs]~%")
               (dolist (item alive-items)
-                (format t "~a~%" (m3u-data::item-uri item)))))))))
+                (format t "~a~%" (m3u-data::item-uri item))))))))
 
 ;; --- Define check command ---
 (defun check/command ()
@@ -326,6 +326,10 @@
 (defun scan/options ()
   (list
    (clingon:make-option :string
+                        :description "Input file with URIs to scan (.m3u or .xlsx). If set, scans these URIs instead of generating from IP range."
+                        :short-name #\i :long-name "input"
+                        :key :input)
+   (clingon:make-option :string
                         :description "CIDR range to scan (e.g., 239.1.1.0/24)"
                         :short-name #\r :long-name "range"
                         :key :range)
@@ -402,9 +406,50 @@
         (workers (clingon:getopt cmd :workers))
         (no-stream-check (clingon:getopt cmd :no-stream-check))
         (verbose (clingon:getopt cmd :verbose))
-        (fingerprint (clingon:getopt cmd :fingerprint)))
+        (fingerprint (clingon:getopt cmd :fingerprint))
+        (input-file (clingon:getopt cmd :input)))
 
-    ;; 1. Construct IP range spec
+    (format t "Scan Configuration:~%")
+    (when input-file (format t "  Input file:   ~a~%" input-file))
+    (when range (format t "  IP range:     ~a~%" range))
+    (when start-ip (format t "  Start IP:     ~a~%" start-ip))
+    (when end-ip (format t "  End IP:       ~a~%" end-ip))
+    (format t "  Port(s):      ~a~%" port)
+    (format t "  Protocol:     ~a~%" proto)
+    (when proxy-url (format t "  Proxy:        ~a~%" proxy-url))
+    (when template (format t "  Template:     ~a~%" template))
+    (format t "  Timeout:      ~ds | Workers: ~d~%" timeout workers)
+    (format t "  Stream check: ~a~%" (if no-stream-check "disabled (header-only)" "enabled (8KB read)"))
+    (format t "  Fingerprint:  ~a~%" (if fingerprint "enabled (ffprobe)" "disabled"))
+    (format t "  Verbose:      ~a~%" (if verbose "yes" "no"))
+    (format t "  Output:       ~a~%" output)
+    (when db (format t "  Merge DB:     ~a (sheet: ~a)~%" db (or sheet "default")))
+    (format t "~%")
+
+    (if input-file
+        ;; Mode A: scan URIs from input file
+        (let* ((items (load-items input-file))
+               (total (length items)))
+          (format t "Loaded ~d items from ~a~%" total input-file)
+          (let ((alive-items (m3u-check:filter-alive-items items :threads workers :timeout timeout
+                                                            :stream-check-p (not no-stream-check)
+                                                            :verbose verbose)))
+            (format t "~%--- Scan Complete ---~%")
+            (format t "Total: ~d | Alive: ~d | Dead: ~d~%" total (length alive-items) (- total (length alive-items)))
+            (when (and fingerprint alive-items)
+              (when proxy-url (format t "[FINGERPRINT] Using proxy: ~a~%" proxy-url))
+              (m3u-fingerprint:enrich-items alive-items
+                                             :workers (min 2 workers)
+                                             :timeout (max 10 timeout)
+                                             :proxy-url proxy-url
+                                             :skip-if-exists t))
+            (if output
+                (progn (save-items alive-items output)
+                       (format t "Saved ~d alive items to ~a~%" (length alive-items) output))
+                (dolist (item alive-items)
+                  (format t "~a~%" (m3u-data:item-uri item))))))
+        ;; Mode B: scan from IP range
+        ;; 1. Construct IP range spec
     (let ((ip-spec
             (cond (range range)
                   ((and start-ip end-ip)
@@ -429,19 +474,18 @@
       (when db (format t "  Merge DB:     ~a (sheet: ~a)~%" db (or sheet "default")))
       (format t "~%")
 
-      ;; 2. Run scan
-      (m3u-scan:scan-and-save ip-spec port output
-                               :proto proto
-                               :proxy-url proxy-url
-                               :template template
-                               :threads workers
-                               :timeout timeout
-                               :stream-check-p (not no-stream-check)
-                               :verbose verbose
-                               :fingerprint fingerprint
-                               :fingerprint-proxy proxy-url
-                               :database-path db
-                               :sheet-name sheet))))
+          (m3u-scan:scan-and-save ip-spec port output
+                                   :proto proto
+                                   :proxy-url proxy-url
+                                   :template template
+                                   :threads workers
+                                   :timeout timeout
+                                   :stream-check-p (not no-stream-check)
+                                   :verbose verbose
+                                   :fingerprint fingerprint
+                                   :fingerprint-proxy proxy-url
+                                   :database-path db
+                                   :sheet-name sheet)))))
 
 ;; --- Define scan command ---
 (defun scan/command ()
@@ -511,3 +555,4 @@
 (defun main (&optional arguments)
   (let ((app (top-level/command)))
     (clingon:run app arguments)))
+)
