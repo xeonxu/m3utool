@@ -324,3 +324,4 @@
             (format t "[SCAN] Database updated with ~d new items.~%"
                     (- (length merged) (length existing-items))))))
       alive-items)))
+)
