@@ -168,7 +168,7 @@
 (defun scan-network (uris &key (threads 2) (timeout 5)
                           stream-check-p verbose fingerprint
                           (fingerprint-workers 2) (fingerprint-timeout 10)
-                          fingerprint-proxy)
+                          fingerprint-proxy fingerprint-output)
   "Scan a list of URIs for alive streams using concurrent HTTP checks.
 
    STREAM-CHECK-P: passed to check-uri-alive-p.
@@ -221,13 +221,14 @@
           (format t "  ~a~%" (m3u-data:item-uri item))))
 
       ;; Run ffprobe fingerprinting on alive items
-      ;; skip-if-exists: avoids re-fingerprinting items from previous runs
+      ;; skip-if-exists + output-path: incremental save + skip existing
       (when (and fingerprint alive-items)
         (m3u-fingerprint:enrich-items alive-items
                                        :workers fingerprint-workers
                                        :timeout fingerprint-timeout
                                        :proxy-url fingerprint-proxy
-                                       :skip-if-exists t))
+                                       :skip-if-exists t
+                                       :output-path fingerprint-output))
 
       (values alive-items dead-uris))))
 
@@ -240,7 +241,7 @@
                            (threads 2) (timeout 5)
                            stream-check-p verbose
                            fingerprint (fingerprint-workers 2) (fingerprint-timeout 10)
-                           fingerprint-proxy
+                           fingerprint-proxy fingerprint-output
                            database-path sheet-name)
   "Scan a network range and save alive items to a file, optionally merging into a database.
 
@@ -268,7 +269,8 @@
                             :fingerprint fingerprint
                             :fingerprint-workers fingerprint-workers
                             :fingerprint-timeout fingerprint-timeout
-                            :fingerprint-proxy fingerprint-proxy)
+                            :fingerprint-proxy fingerprint-proxy
+                            :fingerprint-output fingerprint-output)
 
       (declare (ignore dead-uris))
 

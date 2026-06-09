@@ -508,6 +508,7 @@
                                   :verbose verbose
                                   :fingerprint fingerprint
                                   :fingerprint-proxy proxy-url
+                                  :fingerprint-output output
                                   :database-path db
                                   :sheet-name sheet)))))
 
