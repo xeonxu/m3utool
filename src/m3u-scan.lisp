@@ -220,6 +220,16 @@
         (dolist (item alive-items)
           (format t "  ~a~%" (m3u-data:item-uri item))))
 
+      ;; Save scan results immediately, before fingerprinting
+      (when (and fingerprint-output alive-items)
+        (handler-case
+            (if (or (string= (pathname-type (pathname fingerprint-output)) "xlsx")
+                    (string= (pathname-type (pathname fingerprint-output)) "xls"))
+                (m3u-xlsx:write-xlsx-items alive-items fingerprint-output)
+                (m3u-data:save-items-to-m3u alive-items fingerprint-output))
+          (error ()
+            (format t "[SCAN] Warning: pre-fingerprint save failed~%"))))
+
       ;; Run ffprobe fingerprinting on alive items
       ;; skip-if-exists + output-path: incremental save + skip existing
       (when (and fingerprint alive-items)

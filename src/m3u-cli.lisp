@@ -239,6 +239,11 @@
         (format t "~%--- Check Complete ---~%")
         (format t "Total: ~d | Alive: ~d | Dead: ~d~%" total (length alive-items) (- total (length alive-items)))
 
+        ;; Save check results immediately, before fingerprinting
+        (when output
+          (save-items alive-items output)
+          (format t "[CHECK] Saved ~d alive items to ~a~%" (length alive-items) output))
+
         ;; 4. Run fingerprinting on alive items if requested.
         ;;    Use skip-if-exists so re-running on the same output file
         ;;    (via -i output.xlsx --fingerprint -o output.xlsx) skips
@@ -459,6 +464,10 @@
                                                                  :verbose verbose)))
             (format t "~%--- Scan Complete ---~%")
             (format t "Total: ~d | Alive: ~d | Dead: ~d~%" total (length alive-items) (- total (length alive-items)))
+            ;; Save scan results immediately, before fingerprinting
+            (when output
+              (save-items alive-items output)
+              (format t "[SCAN] Saved ~d alive items to ~a~%" (length alive-items) output))
             (when (and fingerprint alive-items)
               (when proxy-url (format t "[FINGERPRINT] Using proxy: ~a~%" proxy-url))
               (m3u-fingerprint:enrich-items alive-items
