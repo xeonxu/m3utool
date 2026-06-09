@@ -15,32 +15,14 @@
 
 (defun run-ffprobe (uri &key (timeout 10))
   "Run ffprobe on URI and return the JSON output as a string, or NIL on failure.
-   TIMEOUT: maximum seconds to wait for ffprobe (applied as both ffprobe's
-     -timeout flag and SBCL's with-timeout for the subprocess)."
+   Uses the system 'timeout' command to kill ffprobe if it exceeds TIMEOUT seconds."
   (handler-case
-      #+sbcl
-      (sb-ext:with-timeout timeout
-        (let* ((command (list "ffprobe"
-                              "-v" "quiet"
-                              "-print_format" "json"
-                              "-show_programs"
-                              "-show_streams"
-                              "-timeout" (format nil "~d" (* timeout 1000000))  ; microseconds
-                              "-analyzeduration" (format nil "~d" (* timeout 1000000))
-                              "-probesize" (format nil "~d" (* timeout 1000000))
-                              uri))
-               (output (uiop:run-program command
-                                         :output :string
-                                         :ignore-error-status t)))
-          (when (and output (> (length output) 0))
-            output)))
-      #-sbcl
-      (let* ((command (list "ffprobe"
+      (let* ((command (list "timeout" (format nil "~d" timeout)
+                            "ffprobe"
                             "-v" "quiet"
                             "-print_format" "json"
                             "-show_programs"
                             "-show_streams"
-                            "-timeout" (format nil "~d" (* timeout 1000000))
                             "-analyzeduration" (format nil "~d" (* timeout 1000000))
                             "-probesize" (format nil "~d" (* timeout 1000000))
                             uri))
@@ -49,9 +31,6 @@
                                        :ignore-error-status t)))
         (when (and output (> (length output) 0))
           output))
-    (sb-ext:timeout ()
-      (format t "[FINGERPRINT] ffprobe timed out after ~ds~%" timeout)
-      nil)
     (error ()
       nil)))
 

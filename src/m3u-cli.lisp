@@ -239,6 +239,23 @@
         (format t "~%--- Check Complete ---~%")
         (format t "Total: ~d | Alive: ~d | Dead: ~d~%" total (length alive-items) (- total (length alive-items)))
 
+        ;; Restore fingerprints from previous output run
+        (when (and output (probe-file output))
+          (handler-case
+              (let ((existing (load-items output)))
+                (dolist (item alive-items)
+                  (let ((match (find (m3u-data:item-uri item) existing
+                                     :key #'m3u-data:item-uri :test #'string=)))
+                    (when match
+                      (let ((fp (gethash "fingerprint" (m3u-data:item-attributes match))))
+                        (when fp
+                          (setf (gethash "fingerprint" (m3u-data:item-attributes item)) fp)
+                          (let ((raw (gethash "fingerprint-raw" (m3u-data:item-attributes match))))
+                            (when raw
+                              (setf (gethash "fingerprint-raw" (m3u-data:item-attributes item)) raw))))))))
+            (error ()
+              (format t "[CHECK] Could not restore previous fingerprints.~%"))))
+
         ;; Save check results immediately, before fingerprinting
         (when output
           (save-items alive-items output)
@@ -464,6 +481,22 @@
                                                                  :verbose verbose)))
             (format t "~%--- Scan Complete ---~%")
             (format t "Total: ~d | Alive: ~d | Dead: ~d~%" total (length alive-items) (- total (length alive-items)))
+            ;; Restore any existing fingerprint data from a previous output run
+            (when (and output (probe-file output))
+              (handler-case
+                  (let ((existing (load-items output)))
+                    (dolist (item alive-items)
+                      (let ((match (find (m3u-data:item-uri item) existing
+                                         :key #'m3u-data:item-uri :test #'string=)))
+                        (when match
+                          (let ((fp (gethash "fingerprint" (m3u-data:item-attributes match))))
+                            (when fp
+                              (setf (gethash "fingerprint" (m3u-data:item-attributes item)) fp)
+                              (let ((raw (gethash "fingerprint-raw" (m3u-data:item-attributes match))))
+                                (when raw
+                                  (setf (gethash "fingerprint-raw" (m3u-data:item-attributes item)) raw))))))))
+                (error ()
+                  (format t "[SCAN] Could not restore previous fingerprints, will re-scan all.~%"))))
             ;; Save scan results immediately, before fingerprinting
             (when output
               (save-items alive-items output)

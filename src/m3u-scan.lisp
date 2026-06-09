@@ -220,6 +220,26 @@
         (dolist (item alive-items)
           (format t "  ~a~%" (m3u-data:item-uri item))))
 
+      ;; Restore fingerprints from previous output run if file exists
+      (when (and fingerprint-output alive-items (probe-file fingerprint-output))
+        (handler-case
+            (let ((existing (if (or (string= (pathname-type (pathname fingerprint-output)) "xlsx")
+                                    (string= (pathname-type (pathname fingerprint-output)) "xls"))
+                                (m3u-xlsx:read-xlsx-items fingerprint-output)
+                                (m3u-data:parse-m3u-file fingerprint-output))))
+              (dolist (item alive-items)
+                (let ((match (find (m3u-data:item-uri item) existing
+                                   :key #'m3u-data:item-uri :test #'string=)))
+                  (when match
+                    (let ((fp (gethash "fingerprint" (m3u-data:item-attributes match))))
+                      (when fp
+                        (setf (gethash "fingerprint" (m3u-data:item-attributes item)) fp)
+                        (let ((raw (gethash "fingerprint-raw" (m3u-data:item-attributes match))))
+                          (when raw
+                            (setf (gethash "fingerprint-raw" (m3u-data:item-attributes item)) raw))))))))
+          (error ()
+            (format t "[SCAN] Could not restore previous fingerprints, will re-scan all.~%"))))
+
       ;; Save scan results immediately, before fingerprinting
       (when (and fingerprint-output alive-items)
         (handler-case
