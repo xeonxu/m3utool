@@ -231,44 +231,23 @@
                              (uiop:string-prefix-p "https://" uri))))
                      items)))
     (when to-process
-      (format t "[FINGERPRINT] Starting fingerprint extraction for ~d channel(s) (workers: ~d, timeout: ~ds)...~%"
-              (length to-process) workers timeout)
-      (setf lparallel:*kernel* (lparallel:make-kernel workers))
-      (unwind-protect
-           (let ((total (length to-process))
-                 (done 0)
-                 (lock (bordeaux-threads:make-lock "fp-lock")))
-             (lparallel:pmap 'vector
-                             (lambda (item)
-                               (fingerprint-item item :timeout timeout :proxy-url proxy-url :skip-if-exists skip-if-exists)
-                               (let ((my-done 0)
-                                     (title (m3u-data:item-title item)))
-                                 (bordeaux-threads:with-lock-held (lock)
-                                   (incf done)
-                                   (setf my-done done))
-                                 (when output-path
-                                   (let ((save-items-p (zerop (mod my-done 10))))
-                                     (when save-items-p
-                                       (handler-case
-                                           (if (or (string= (pathname-type (pathname output-path)) "xlsx")
-                                                   (string= (pathname-type (pathname output-path)) "xls"))
-                                               (m3u-xlsx:write-xlsx-items items output-path)
-                                               (m3u-data:save-items-to-m3u items output-path))
-                                         (error ()
-                                           (format t "[FINGERPRINT] Save failed, continuing...~%"))))))
-                                 (format t "[FINGERPRINT] ~d/~d fingerprint for '~a'~%"
-                                         my-done total title)))
-                               item)
-                             to-process)
-             (format t "[FINGERPRINT] All ~d channel(s) fingerprinted.~%" total))
-        (lparallel:end-kernel :wait t))
-    ;; Final save outside the parallel block
-    (when output-path
-      (handler-case
-          (if (or (string= (pathname-type (pathname output-path)) "xlsx")
-                  (string= (pathname-type (pathname output-path)) "xls"))
-              (m3u-xlsx:write-xlsx-items items output-path)
-              (m3u-data:save-items-to-m3u items output-path))
-        (error ()
-          (format t "[FINGERPRINT] Final save failed~%"))))
+      (let ((total (length to-process))
+            (count 0))
+        (format t "[FINGERPRINT] Extracting fingerprints for ~d channel(s) (timeout: ~ds)...~%"
+                total timeout)
+        (dolist (item to-process)
+          (incf count)
+          (fingerprint-item item :timeout timeout :proxy-url proxy-url :skip-if-exists skip-if-exists)
+          (let ((title (m3u-data:item-title item)))
+            (format t "[FINGERPRINT] ~d/~d fingerprint for '~a'~%" count total title))
+          ;; Periodic save: every 10 items, or on the last one
+          (when (and output-path (or (zerop (mod count 10)) (= count total)))
+            (handler-case
+                (if (or (string= (pathname-type (pathname output-path)) "xlsx")
+                        (string= (pathname-type (pathname output-path)) "xls"))
+                    (m3u-xlsx:write-xlsx-items items output-path)
+                    (m3u-data:save-items-to-m3u items output-path))
+              (error ()
+                (format t "[FINGERPRINT] Save failed, continuing...~%")))))
+        (format t "[FINGERPRINT] Complete: ~d channel(s) fingerprinted.~%" total)))
     items))
