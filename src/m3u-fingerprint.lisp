@@ -237,29 +237,36 @@
       (unwind-protect
            (let ((total (length to-process))
                  (done 0)
-                 (lock (bordeaux-threads:make-lock "fingerprint-lock")))
-             (lparallel:pmap 'vector
-                             (lambda (item)
-                               (fingerprint-item item :timeout timeout :proxy-url proxy-url :skip-if-exists skip-if-exists)
-                               (bordeaux-threads:with-lock-held (lock)
-                                 (incf done)
-                                 ;; Incremental save after EACH fingerprint to preserve progress
-                                 (when output-path
-                                   (handler-case
-                                       (if (or (string= (pathname-type (pathname output-path)) "xlsx")
-                                               (string= (pathname-type (pathname output-path)) "xls"))
-                                           (m3u-xlsx:write-xlsx-items items output-path)
-                                           (m3u-data:save-items-to-m3u items output-path))
-                                     (error ()
-                                       (format t "[FINGERPRINT] Save failed, continuing...~%"))))
-                                 (let ((title (m3u-data:item-title item)))
-                                   (format t "[FINGERPRINT] ~d/~d fingerprint ~a~%"
-                                           done total
-                                           (if (> (length title) 0)
-                                               (format nil "for '~a'" title)
-                                               "done"))))
+                 (counter-lock (bordeaux-threads:make-lock "fp-counter"))
+                 (save-lock (bordeaux-threads:make-lock "fp-save")))
+             (flet ((incremental-save ()
+                      "Save items to output-path, serialized under save-lock."
+                      (when output-path
+                        (bordeaux-threads:with-lock-held (save-lock)
+                          (handler-case
+                              (if (or (string= (pathname-type (pathname output-path)) "xlsx")
+                                      (string= (pathname-type (pathname output-path)) "xls"))
+                                  (m3u-xlsx:write-xlsx-items items output-path)
+                                  (m3u-data:save-items-to-m3u items output-path))
+                            (error ()
+                              (format t "[FINGERPRINT] Save failed, continuing...~%")))))))
+               (lparallel:pmap 'vector
+                               (lambda (item)
+                                 (fingerprint-item item :timeout timeout :proxy-url proxy-url :skip-if-exists skip-if-exists)
+                                 (let ((my-done 0)
+                                       (title (m3u-data:item-title item)))
+                                   ;; Fast counter update, save periodically (every 10)
+                                   (bordeaux-threads:with-lock-held (counter-lock)
+                                     (incf done)
+                                     (setf my-done done))
+                                   (when (zerop (mod my-done 10))
+                                     (incremental-save))
+                                   (format t "[FINGERPRINT] ~d/~d fingerprint for '~a'~%"
+                                           my-done total title)))
                                item)
                              to-process)
-             (format t "[FINGERPRINT] All ~d channel(s) fingerprinted.~%" total))
+             (format t "[FINGERPRINT] All ~d channel(s) fingerprinted.~%" total)
+             ;; Final save to ensure all data is persisted
+             (incremental-save))
         (lparallel:end-kernel :wait t)))
     items))
