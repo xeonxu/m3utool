@@ -237,36 +237,38 @@
       (unwind-protect
            (let ((total (length to-process))
                  (done 0)
-                 (counter-lock (bordeaux-threads:make-lock "fp-counter"))
-                 (save-lock (bordeaux-threads:make-lock "fp-save")))
-             (flet ((incremental-save ()
-                      "Save items to output-path, serialized under save-lock."
-                      (when output-path
-                        (bordeaux-threads:with-lock-held (save-lock)
-                          (handler-case
-                              (if (or (string= (pathname-type (pathname output-path)) "xlsx")
-                                      (string= (pathname-type (pathname output-path)) "xls"))
-                                  (m3u-xlsx:write-xlsx-items items output-path)
-                                  (m3u-data:save-items-to-m3u items output-path))
-                            (error ()
-                              (format t "[FINGERPRINT] Save failed, continuing...~%")))))))
-               (lparallel:pmap 'vector
-                               (lambda (item)
-                                 (fingerprint-item item :timeout timeout :proxy-url proxy-url :skip-if-exists skip-if-exists)
-                                 (let ((my-done 0)
-                                       (title (m3u-data:item-title item)))
-                                   ;; Fast counter update, save periodically (every 10)
-                                   (bordeaux-threads:with-lock-held (counter-lock)
-                                     (incf done)
-                                     (setf my-done done))
-                                   (when (zerop (mod my-done 10))
-                                     (incremental-save))
-                                   (format t "[FINGERPRINT] ~d/~d fingerprint for '~a'~%"
-                                           my-done total title)))
+                 (lock (bordeaux-threads:make-lock "fp-lock")))
+             (lparallel:pmap 'vector
+                             (lambda (item)
+                               (fingerprint-item item :timeout timeout :proxy-url proxy-url :skip-if-exists skip-if-exists)
+                               (let ((my-done 0)
+                                     (title (m3u-data:item-title item)))
+                                 (bordeaux-threads:with-lock-held (lock)
+                                   (incf done)
+                                   (setf my-done done))
+                                 (when output-path
+                                   (let ((save-items-p (zerop (mod my-done 10))))
+                                     (when save-items-p
+                                       (handler-case
+                                           (if (or (string= (pathname-type (pathname output-path)) "xlsx")
+                                                   (string= (pathname-type (pathname output-path)) "xls"))
+                                               (m3u-xlsx:write-xlsx-items items output-path)
+                                               (m3u-data:save-items-to-m3u items output-path))
+                                         (error ()
+                                           (format t "[FINGERPRINT] Save failed, continuing...~%"))))))
+                                 (format t "[FINGERPRINT] ~d/~d fingerprint for '~a'~%"
+                                         my-done total title)))
                                item)
                              to-process)
-             (format t "[FINGERPRINT] All ~d channel(s) fingerprinted.~%" total)
-             ;; Final save to ensure all data is persisted
-             (incremental-save))
-        (lparallel:end-kernel :wait t)))
+             (format t "[FINGERPRINT] All ~d channel(s) fingerprinted.~%" total))
+        (lparallel:end-kernel :wait t))
+    ;; Final save outside the parallel block
+    (when output-path
+      (handler-case
+          (if (or (string= (pathname-type (pathname output-path)) "xlsx")
+                  (string= (pathname-type (pathname output-path)) "xls"))
+              (m3u-xlsx:write-xlsx-items items output-path)
+              (m3u-data:save-items-to-m3u items output-path))
+        (error ()
+          (format t "[FINGERPRINT] Final save failed~%"))))
     items))
