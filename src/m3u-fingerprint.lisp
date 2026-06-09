@@ -231,7 +231,7 @@
                              (uiop:string-prefix-p "https://" uri))))
                      items)))
     (when to-process
-      (format t "[FINGERPRINT] Extracting stream info for ~d URIs (workers: ~d, timeout: ~ds)...~%"
+      (format t "[FINGERPRINT] Starting fingerprint extraction for ~d channel(s) (workers: ~d, timeout: ~ds)...~%"
               (length to-process) workers timeout)
       (setf lparallel:*kernel* (lparallel:make-kernel workers))
       (unwind-protect
@@ -252,10 +252,14 @@
                                            (m3u-data:save-items-to-m3u items output-path))
                                      (error ()
                                        (format t "[FINGERPRINT] Save failed, continuing...~%"))))
-                                 (when (zerop (mod done (max 1 (min 20 (floor total 5)))))
-                                   (format t "[FINGERPRINT] ~d/~d done~%" done total)))
+                                 (let ((title (m3u-data:item-title item)))
+                                   (format t "[FINGERPRINT] ~d/~d fingerprint ~a~%"
+                                           done total
+                                           (if (> (length title) 0)
+                                               (format nil "for '~a'" title)
+                                               "done"))))
                                item)
                              to-process)
-             (format t "[FINGERPRINT] Complete: ~d items enriched.~%" total))
+             (format t "[FINGERPRINT] All ~d channel(s) fingerprinted.~%" total))
         (lparallel:end-kernel :wait t)))
     items))
