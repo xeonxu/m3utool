@@ -266,6 +266,7 @@
                 (format t "~a~%" (m3u-data::item-uri item))))))))
 
 ;; --- Define check command ---
+)
 (defun check/command ()
   (clingon:make-command
    :name "check"
@@ -480,6 +481,7 @@
                        (format t "Saved ~d alive items to ~a~%" (length alive-items) output))
                 (dolist (item alive-items)
                   (format t "~a~%" (m3u-data:item-uri item))))))
+        )
         ;; Mode B: scan from IP range
         ;; 1. Construct IP range spec
     (let ((ip-spec
@@ -586,5 +588,3 @@
 (defun main (&optional arguments)
   (let ((app (top-level/command)))
     (clingon:run app arguments)))
-)
-)
