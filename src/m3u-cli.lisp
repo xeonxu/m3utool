@@ -109,8 +109,7 @@
         (m3u-fingerprint:enrich-items items
                                        :workers 2 :timeout 10
                                        :proxy-url fingerprint-proxy
-                                       :skip-if-exists t
-                                             :output-path output))
+                                       :skip-if-exists t))
 
       (save-items items output-path :sheet-name output-sheet))))
 
@@ -239,28 +238,6 @@
         (format t "~%--- Check Complete ---~%")
         (format t "Total: ~d | Alive: ~d | Dead: ~d~%" total (length alive-items) (- total (length alive-items)))
 
-        ;; Restore fingerprints from previous output run
-        (when (and output (probe-file output))
-          (handler-case
-              (let ((existing (load-items output)))
-                (dolist (item alive-items)
-                  (let ((match (find (m3u-data:item-uri item) existing
-                                     :key #'m3u-data:item-uri :test #'string=)))
-                    (when match
-                      (let ((fp (gethash "fingerprint" (m3u-data:item-attributes match))))
-                        (when fp
-                          (setf (gethash "fingerprint" (m3u-data:item-attributes item)) fp)
-                          (let ((raw (gethash "fingerprint-raw" (m3u-data:item-attributes match))))
-                            (when raw
-                              (setf (gethash "fingerprint-raw" (m3u-data:item-attributes item)) raw))))))))
-            (error ()
-              (format t "[CHECK] Could not restore previous fingerprints.~%"))))
-
-        ;; Save check results immediately, before fingerprinting
-        (when output
-          (save-items alive-items output)
-          (format t "[CHECK] Saved ~d alive items to ~a~%" (length alive-items) output))
-
         ;; 4. Run fingerprinting on alive items if requested.
         ;;    Use skip-if-exists so re-running on the same output file
         ;;    (via -i output.xlsx --fingerprint -o output.xlsx) skips
@@ -269,11 +246,10 @@
           (when proxy-url
             (format t "[FINGERPRINT] Using proxy: ~a~%" proxy-url))
           (m3u-fingerprint:enrich-items alive-items
-                                        :workers (min 2 workers)
-                                        :timeout (max 10 timeout)
-                                        :proxy-url proxy-url
-                                        :skip-if-exists t
-                                             :output-path output))
+                                         :workers (min 2 workers)
+                                         :timeout (max 10 timeout)
+                                         :proxy-url proxy-url
+                                         :skip-if-exists t))
 
         ;; 5. Output results based on context
         (if output
@@ -287,10 +263,9 @@
             (progn
               (format t "~%[Alive URLs]~%")
               (dolist (item alive-items)
-                (format t "~a~%" (m3u-data::item-uri item)))))))))
+                (format t "~a~%" (m3u-data::item-uri item))))))))
 
 ;; --- Define check command ---
-
 (defun check/command ()
   (clingon:make-command
    :name "check"
@@ -301,7 +276,6 @@
    :handler #'check/handler))
 
 ;; Define Server Options
-
 (defun server/options ()
   (list
    (clingon:make-option :string
@@ -336,7 +310,6 @@
                         :key :sheet)))
 
 ;; Define Server Handler
-
 (defun server/handler (cmd)
   (let ((input (clingon:getopt cmd :input))
         (bind (clingon:getopt cmd :bind))
@@ -357,7 +330,6 @@
     (m3u-server:start-server input bind port https-port server strip :sheet-name sheet-name)))
 
 ;; Build the Command Object
-
 (defun server/command ()
   (clingon:make-command
    :name "server"
@@ -366,7 +338,6 @@
    :handler #'server/handler))
 
 ;; --- Define scan options ---
-
 (defun scan/options ()
   (list
    (clingon:make-option :string
@@ -435,7 +406,6 @@
                         :key :fingerprint)))
 
 ;; --- Define scan handler ---
-
 (defun scan/handler (cmd)
   (let ((range (clingon:getopt cmd :range))
         (start-ip (clingon:getopt cmd :start-ip))
@@ -477,11 +447,11 @@
                (total (length items)))
           (format t "Loaded ~d items from ~a~%" total input-file)
           (let ((alive-items (m3u-check:filter-alive-items items :threads workers :timeout timeout
-                                                                 :stream-check-p (not no-stream-check)
-                                                                 :verbose verbose)))
+                                                            :stream-check-p (not no-stream-check)
+                                                            :verbose verbose)))
             (format t "~%--- Scan Complete ---~%")
             (format t "Total: ~d | Alive: ~d | Dead: ~d~%" total (length alive-items) (- total (length alive-items)))
-            ;; Restore any existing fingerprint data from a previous output run
+            ;; Restore fingerprints from previous output run
             (when (and output (probe-file output))
               (handler-case
                   (let ((existing (load-items output)))
@@ -491,24 +461,20 @@
                         (when match
                           (let ((fp (gethash "fingerprint" (m3u-data:item-attributes match))))
                             (when fp
-                              (setf (gethash "fingerprint" (m3u-data:item-attributes item)) fp)
-                              (let ((raw (gethash "fingerprint-raw" (m3u-data:item-attributes match))))
-                                (when raw
-                                  (setf (gethash "fingerprint-raw" (m3u-data:item-attributes item)) raw))))))))
+                              (setf (gethash "fingerprint" (m3u-data:item-attributes item)) fp))))))
                 (error ()
-                  (format t "[SCAN] Could not restore previous fingerprints, will re-scan all.~%"))))
-            ;; Save scan results immediately, before fingerprinting
+                  (format t "[SCAN] Could not restore previous fingerprints.~%"))))
+            ;; Save scan results before fingerprinting
             (when output
               (save-items alive-items output)
               (format t "[SCAN] Saved ~d alive items to ~a~%" (length alive-items) output))
             (when (and fingerprint alive-items)
               (when proxy-url (format t "[FINGERPRINT] Using proxy: ~a~%" proxy-url))
               (m3u-fingerprint:enrich-items alive-items
-                                            :workers (min 2 workers)
-                                            :timeout (max 10 timeout)
-                                            :proxy-url proxy-url
-                                            :skip-if-exists t
-                                             :output-path output))
+                                             :workers (min 2 workers)
+                                             :timeout (max 10 timeout)
+                                             :proxy-url proxy-url
+                                             :skip-if-exists t))
             (if output
                 (progn (save-items alive-items output)
                        (format t "Saved ~d alive items to ~a~%" (length alive-items) output))
@@ -516,46 +482,44 @@
                   (format t "~a~%" (m3u-data:item-uri item))))))
         ;; Mode B: scan from IP range
         ;; 1. Construct IP range spec
-        (let ((ip-spec
-                (cond (range range)
-                      ((and start-ip end-ip)
-                       (format nil "~a-~a" start-ip end-ip))
-                      (start-ip start-ip)
-                      (t (progn
-                           (format t "Error: You must provide --range, --start-ip/--end-ip, or --start-ip alone.~%")
-                           (clingon:exit 1))))))
-          (format t "Scan Configuration:~%")
-          (format t "  IP range:     ~a~%" ip-spec)
-          (format t "  Port(s):      ~a~%" port)
-          (format t "  Protocol:     ~a~%" proto)
-          (when proxy-url
-            (format t "  Proxy:        ~a~%" proxy-url))
-          (when template
-            (format t "  Template:     ~a~%" template))
-          (format t "  Timeout:      ~ds | Workers: ~d~%" timeout workers)
-          (format t "  Stream check: ~a~%" (if no-stream-check "disabled (header-only)" "enabled (8KB read)"))
-          (format t "  Fingerprint:  ~a~%" (if fingerprint "enabled (ffprobe)" "disabled"))
-          (format t "  Verbose:      ~a~%" (if verbose "yes" "no"))
-          (format t "  Output:       ~a~%" output)
-          (when db (format t "  Merge DB:     ~a (sheet: ~a)~%" db (or sheet "default")))
-          (format t "~%")
+    (let ((ip-spec
+            (cond (range range)
+                  ((and start-ip end-ip)
+                   (format nil "~a-~a" start-ip end-ip))
+                  (start-ip start-ip)
+                  (t (progn
+                       (format t "Error: You must provide --range, --start-ip/--end-ip, or --start-ip alone.~%")
+                       (clingon:exit 1))))))
+      (format t "Scan Configuration:~%")
+      (format t "  IP range:     ~a~%" ip-spec)
+      (format t "  Port(s):      ~a~%" port)
+      (format t "  Protocol:     ~a~%" proto)
+      (when proxy-url
+        (format t "  Proxy:        ~a~%" proxy-url))
+      (when template
+        (format t "  Template:     ~a~%" template))
+      (format t "  Timeout:      ~ds | Workers: ~d~%" timeout workers)
+      (format t "  Stream check: ~a~%" (if no-stream-check "disabled (header-only)" "enabled (8KB read)"))
+      (format t "  Fingerprint:  ~a~%" (if fingerprint "enabled (ffprobe)" "disabled"))
+      (format t "  Verbose:      ~a~%" (if verbose "yes" "no"))
+      (format t "  Output:       ~a~%" output)
+      (when db (format t "  Merge DB:     ~a (sheet: ~a)~%" db (or sheet "default")))
+      (format t "~%")
 
           (m3u-scan:scan-and-save ip-spec port output
-                                  :proto proto
-                                  :proxy-url proxy-url
-                                  :template template
-                                  :threads workers
-                                  :timeout timeout
-                                  :stream-check-p (not no-stream-check)
-                                  :verbose verbose
-                                  :fingerprint fingerprint
-                                  :fingerprint-proxy proxy-url
-                                  :fingerprint-output output
-                                  :database-path db
-                                  :sheet-name sheet)))))
+                                   :proto proto
+                                   :proxy-url proxy-url
+                                   :template template
+                                   :threads workers
+                                   :timeout timeout
+                                   :stream-check-p (not no-stream-check)
+                                   :verbose verbose
+                                   :fingerprint fingerprint
+                                   :fingerprint-proxy proxy-url
+                                   :database-path db
+                                   :sheet-name sheet)))))
 
 ;; --- Define scan command ---
-
 (defun scan/command ()
   (clingon:make-command
    :name "scan"
@@ -569,7 +533,6 @@
    :handler #'scan/handler))
 
 ;; --- Define Top-Level Global Options ---
-
 (defun top-level/options ()
   (list
    (clingon:make-option :integer
@@ -582,7 +545,6 @@
                         :key :sly-port)))
 
 ;; --- Define Pre-hook for Top-Level Command ---
-
 (defun top-level/pre-hook (cmd)
   "Hook executed before any sub-command. Checks if Swank/Slynk server should be started."
   (let ((slime-port (clingon:getopt cmd :slime-port))
@@ -624,6 +586,5 @@
 (defun main (&optional arguments)
   (let ((app (top-level/command)))
     (clingon:run app arguments)))
-
 )
 )
