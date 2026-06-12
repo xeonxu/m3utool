@@ -238,7 +238,7 @@
                           (when raw
                             (setf (gethash "fingerprint-raw" (m3u-data:item-attributes item)) raw))))))))
           (error ()
-            (format t "[SCAN] Could not restore previous fingerprints, will re-scan all.~%"))))
+            (format t "[SCAN] Could not restore previous fingerprints, will re-scan all.~%")))))
 
       ;; Save scan results immediately, before fingerprinting
       (when (and fingerprint-output alive-items)
@@ -324,4 +324,3 @@
             (format t "[SCAN] Database updated with ~d new items.~%"
                     (- (length merged) (length existing-items))))))
       alive-items)))
-)
