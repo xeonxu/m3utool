@@ -231,9 +231,13 @@
             (fingerprint-item item :timeout timeout :proxy-url proxy-url :skip-if-exists skip-if-exists)
             (if had-fp
                 (incf skipped)
-                (let ((title (m3u-data:item-title item)))
-                  (format t "[FINGERPRINT] ~d/~d fingerprint for '~a'~%"
-                          (- count skipped) to-do title))))
+                (let* ((title (m3u-data:item-title item))
+                       (fp (gethash "fingerprint" (m3u-data:item-attributes item)))
+                       (success (and fp (> (length fp) 0))))
+                  (format t "[FINGERPRINT] ~d/~d ~a '~a'~%"
+                          (- count skipped) to-do
+                          (if success "fingerprinted" "FAILED for")
+                          title))))
           ;; Periodic save: every 10 items, or on the last one
           (when (and output-path (or (zerop (mod count 10)) (= count total)))
             (handler-case
