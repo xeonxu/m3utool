@@ -483,8 +483,7 @@
                   (format t "~a~%" (m3u-data:item-uri item))))))
         )
         ;; Mode B: scan from IP range
-        ;; 1. Construct IP range spec
-    (let ((ip-spec
+        (let ((ip-spec
             (cond (range range)
                   ((and start-ip end-ip)
                    (format nil "~a-~a" start-ip end-ip))
