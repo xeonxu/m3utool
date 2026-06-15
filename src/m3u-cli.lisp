@@ -452,19 +452,6 @@
                                                             :verbose verbose)))
             (format t "~%--- Scan Complete ---~%")
             (format t "Total: ~d | Alive: ~d | Dead: ~d~%" total (length alive-items) (- total (length alive-items)))
-            ;; Restore fingerprints from previous output run
-            (when (and output (probe-file output))
-              (handler-case
-                  (let ((existing (load-items output)))
-                    (dolist (item alive-items)
-                      (let ((match (find (m3u-data:item-uri item) existing
-                                         :key #'m3u-data:item-uri :test #'string=)))
-                        (when match
-                          (let ((fp (gethash "fingerprint" (m3u-data:item-attributes match))))
-                            (when fp
-                              (setf (gethash "fingerprint" (m3u-data:item-attributes item)) fp))))))
-                (error ()
-                  (format t "[SCAN] Could not restore previous fingerprints.~%"))))
             ;; Save scan results before fingerprinting
             (when output
               (save-items alive-items output)
@@ -481,7 +468,6 @@
                        (format t "Saved ~d alive items to ~a~%" (length alive-items) output))
                 (dolist (item alive-items)
                   (format t "~a~%" (m3u-data:item-uri item))))))
-        )
         ;; Mode B: scan from IP range
         (let ((ip-spec
             (cond (range range)
