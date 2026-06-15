@@ -151,10 +151,15 @@
   (let ((attrs (m3u-data:item-attributes item)))
     (when (and skip-if-exists (gethash "fingerprint" attrs))
       (return-from fingerprint-item item))
-    (let* ((probe-uri (if proxy-url
-                          (m3u-data:transform-uri (m3u-data:item-uri item)
-                                                  :server-url proxy-url)
-                          (m3u-data:item-uri item)))
+    (let* ((raw-uri (m3u-data:item-uri item))
+           ;; Only proxy non-HTTP URIs (rtp://, udp://).
+           ;; HTTP URIs from previous scan output are already proxied.
+           (needs-proxy (and proxy-url
+                             (not (uiop:string-prefix-p "http://" raw-uri))
+                             (not (uiop:string-prefix-p "https://" raw-uri))))
+           (probe-uri (if needs-proxy
+                          (m3u-data:transform-uri raw-uri :server-url proxy-url)
+                          raw-uri))
            (info (get-stream-info probe-uri :timeout timeout)))
     ;; Store raw and base64 fingerprint
     (multiple-value-bind (fingerprint raw-json) (compute-fingerprint info)
@@ -202,10 +207,12 @@
    to prevent data loss on crash. Returns the items (modified in place)."
   (let ((to-process (remove-if-not
                      (lambda (item)
-                       (let ((uri (if proxy-url
-                                      (m3u-data:transform-uri (m3u-data:item-uri item)
-                                                              :server-url proxy-url)
-                                      (m3u-data:item-uri item))))
+                       (let* ((raw-uri (m3u-data:item-uri item))
+                              (uri (if (and proxy-url
+                                           (not (uiop:string-prefix-p "http://" raw-uri))
+                                           (not (uiop:string-prefix-p "https://" raw-uri)))
+                                      (m3u-data:transform-uri raw-uri :server-url proxy-url)
+                                      raw-uri)))
                          (or (uiop:string-prefix-p "http://" uri)
                              (uiop:string-prefix-p "https://" uri))))
                      items)))
