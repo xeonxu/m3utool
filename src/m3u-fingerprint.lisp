@@ -210,15 +210,30 @@
                              (uiop:string-prefix-p "https://" uri))))
                      items)))
     (when to-process
-      (let ((total (length to-process))
-            (count 0))
+      (let* ((total (length to-process))
+            (count 0)
+            (skipped 0)
+            (skip-count (if skip-if-exists
+                           (count-if (lambda (item)
+                                       (let ((fp (gethash "fingerprint" (m3u-data:item-attributes item))))
+                                         (and fp (> (length fp) 0))))
+                                     to-process)
+                           0))
+            (to-do (- total skip-count)))
+        (when (> skip-count 0)
+          (format t "[FINGERPRINT] ~d channel(s) already have fingerprints, skipped.~%" skip-count))
         (format t "[FINGERPRINT] Extracting fingerprints for ~d channel(s) (timeout: ~ds)...~%"
-                total timeout)
+                to-do timeout)
         (dolist (item to-process)
           (incf count)
-          (fingerprint-item item :timeout timeout :proxy-url proxy-url :skip-if-exists skip-if-exists)
-          (let ((title (m3u-data:item-title item)))
-            (format t "[FINGERPRINT] ~d/~d fingerprint for '~a'~%" count total title))
+          (let ((had-fp (let ((fp (gethash "fingerprint" (m3u-data:item-attributes item))))
+                          (and fp (> (length fp) 0)))))
+            (fingerprint-item item :timeout timeout :proxy-url proxy-url :skip-if-exists skip-if-exists)
+            (if had-fp
+                (incf skipped)
+                (let ((title (m3u-data:item-title item)))
+                  (format t "[FINGERPRINT] ~d/~d fingerprint for '~a'~%"
+                          (- count skipped) to-do title))))
           ;; Periodic save: every 10 items, or on the last one
           (when (and output-path (or (zerop (mod count 10)) (= count total)))
             (handler-case
@@ -228,5 +243,6 @@
                     (m3u-data:save-items-to-m3u items output-path))
               (error ()
                 (format t "[FINGERPRINT] Save failed, continuing...~%")))))
-        (format t "[FINGERPRINT] Complete: ~d channel(s) fingerprinted.~%" total)))
+        (format t "[FINGERPRINT] Complete: ~d new + ~d skipped = ~d total.~%"
+                (- count skipped) skipped total)))
     items))
