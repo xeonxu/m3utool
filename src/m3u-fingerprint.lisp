@@ -17,7 +17,7 @@
   "Run ffprobe on URI and return the JSON output as a string, or NIL on failure.
    Uses the system 'timeout' command to kill ffprobe if it exceeds TIMEOUT seconds."
   (handler-case
-      (let* ((command (list "timeout" (format nil "~d" (+ timeout 5))
+      (let* ((command (list "timeout" (format nil "~d" timeout)
                             "ffprobe"
                             "-v" "quiet"
                             "-print_format" "json"
@@ -164,8 +164,8 @@
                           (m3u-data:transform-uri raw-uri :server-url proxy-url)
                           raw-uri))
            (info (get-stream-info probe-uri :timeout timeout)))
+      ;; Store raw and base64 fingerprint
       (format t "[FINGERPRINT] probe-uri: ~a~%" probe-uri)
-    ;; Store raw and base64 fingerprint
     (multiple-value-bind (fingerprint raw-json) (compute-fingerprint info)
       (when fingerprint
         (setf (gethash "fingerprint" attrs) fingerprint))
