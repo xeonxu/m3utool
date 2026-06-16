@@ -107,7 +107,7 @@
         (when fingerprint-proxy
           (format t "[FINGERPRINT] Using proxy: ~a~%" fingerprint-proxy))
         (m3u-fingerprint:enrich-items items
-                                       :workers 2 :timeout 10
+                                       :workers 2 :timeout 15
                                        :proxy-url fingerprint-proxy
                                        :skip-if-exists t
                                        :output-path output-path))
@@ -248,7 +248,7 @@
             (format t "[FINGERPRINT] Using proxy: ~a~%" proxy-url))
           (m3u-fingerprint:enrich-items alive-items
                                          :workers (min 2 workers)
-                                         :timeout (max 10 timeout)
+                                         :timeout (max 15 timeout)
                                          :proxy-url proxy-url
                                          :skip-if-exists t
                                          :output-path output))
@@ -462,7 +462,7 @@
               (when proxy-url (format t "[FINGERPRINT] Using proxy: ~a~%" proxy-url))
               (m3u-fingerprint:enrich-items alive-items
                                              :workers (min 2 workers)
-                                             :timeout (max 10 timeout)
+                                             :timeout (max 15 timeout)
                                              :proxy-url proxy-url
                                              :skip-if-exists t
                                              :output-path output))

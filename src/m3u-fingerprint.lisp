@@ -17,7 +17,7 @@
   "Run ffprobe on URI and return the JSON output as a string, or NIL on failure.
    Uses the system 'timeout' command to kill ffprobe if it exceeds TIMEOUT seconds."
   (handler-case
-      (let* ((command (list "timeout" (format nil "~d" timeout)
+      (let* ((command (list "timeout" (format nil "~d" (+ timeout 5))
                             "ffprobe"
                             "-v" "quiet"
                             "-print_format" "json"
