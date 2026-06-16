@@ -14,7 +14,7 @@ exec ros -Q -- $0 "$@"
 (format t "=== Direct test of run-ffprobe ===~%")
 (finish-output)
 
-(let ((result (m3u-fingerprint:run-ffprobe
+(let ((result (m3u-fingerprint::run-ffprobe
                "http://192.168.0.5:7088/udp/233.18.204.1:5140"
                :timeout 15)))
   (format t "~%Result: ~a~%" (if result (subseq result 0 (min 80 (length result))) "NIL"))
