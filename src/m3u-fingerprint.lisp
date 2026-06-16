@@ -14,30 +14,29 @@
 ;;; ==========================================
 
 (defun run-ffprobe (uri &key (timeout 10))
-  "Run ffprobe on URI and return the JSON output as a string, or NIL on failure.
-   Uses the system 'timeout' command to kill ffprobe if it exceeds TIMEOUT seconds."
-  (handler-case
-      (let* ((command (list "timeout" (format nil "~d" (+ timeout 5))
-                            "ffprobe"
-                            "-v" "quiet"
-                            "-print_format" "json"
-                            "-show_programs"
-                            "-show_streams"
-                            "-timeout" (format nil "~d" (* timeout 1000000))
-                            "-analyzeduration" (format nil "~d" (* timeout 1000000))
-                            "-probesize" (format nil "~d" (* timeout 1000000))
-                            uri))
-             (cmd-str (format nil "~{~a ~}" command))
-             (output (uiop:run-program command
-                                       :output :string
-                                       :ignore-error-status t)))
-        (format t "[FINGERPRINT] cmd: ~a~%" cmd-str)
-        (if (and output (> (length output) 0))
-            output
-            (format t "[FINGERPRINT] ffprobe returned empty for ~a~%" uri)))
-    (error (e)
-      (format t "[FINGERPRINT] ffprobe FAILED for ~a: ~a~%" uri e)
-      nil)))
+  "Run ffprobe on URI and return the JSON output as a string, or NIL on failure."
+  (let* ((timeout-sec (+ timeout 5))
+         (command (list "timeout" (format nil "~d" timeout-sec)
+                        "ffprobe"
+                        "-v" "quiet"
+                        "-print_format" "json"
+                        "-show_programs"
+                        "-show_streams"
+                        "-timeout" (format nil "~d" (* timeout 1000000))
+                        "-analyzeduration" (format nil "~d" (* timeout 1000000))
+                        "-probesize" (format nil "~d" (* timeout 1000000))
+                        uri))
+         (cmd-str (format nil "~{~a ~}" command)))
+    (format t "[FINGERPRINT] cmd: ~a~%" cmd-str)
+    (force-output)
+    (let ((output (uiop:run-program command
+                                    :output :string
+                                    :ignore-error-status t)))
+      (format t "[FINGERPRINT] output len: ~a~%" (length output))
+      (force-output)
+      (if (> (length output) 0)
+          output
+          (progn (format t "[FINGERPRINT] empty output for ~a~%" uri) nil)))))
 
 ;;; ==========================================
 ;;; Stream info extraction
