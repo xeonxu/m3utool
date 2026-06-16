@@ -13,8 +13,6 @@
 ;;; ffprobe invocation
 ;;; ==========================================
 
-(defvar *fingerprint-verbose* nil)
-
 (defun run-ffprobe (uri &key (timeout 10))
   "Run ffprobe on URI and return the JSON output as a string, or NIL on failure.
    Uses the system 'timeout' command to kill ffprobe if it exceeds TIMEOUT seconds."
@@ -33,11 +31,9 @@
                                        :ignore-error-status t)))
         (if (and output (> (length output) 0))
             output
-            (when *fingerprint-verbose*
-              (format t "[FINGERPRINT] ffprobe returned empty for ~a~%" uri))))
+            (format t "[FINGERPRINT] ffprobe returned empty for ~a~%" uri)))
     (error (e)
-      (when *fingerprint-verbose*
-        (format t "[FINGERPRINT] ffprobe FAILED for ~a: ~a~%" uri e))
+      (format t "[FINGERPRINT] ffprobe FAILED for ~a: ~a~%" uri e)
       nil)))
 
 ;;; ==========================================
@@ -167,8 +163,7 @@
                           (m3u-data:transform-uri raw-uri :server-url proxy-url)
                           raw-uri))
            (info (get-stream-info probe-uri :timeout timeout))
-      (when *fingerprint-verbose*
-        (format t "[FINGERPRINT] probe-uri: ~a~%" probe-uri)))
+      (format t "[FINGERPRINT] probe-uri: ~a~%" probe-uri))
     ;; Store raw and base64 fingerprint
     (multiple-value-bind (fingerprint raw-json) (compute-fingerprint info)
       (when fingerprint
