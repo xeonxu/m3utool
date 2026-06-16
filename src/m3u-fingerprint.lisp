@@ -23,6 +23,7 @@
                             "-print_format" "json"
                             "-show_programs"
                             "-show_streams"
+                            "-timeout" (format nil "~d" (* timeout 1000000))
                             "-analyzeduration" (format nil "~d" (* timeout 1000000))
                             "-probesize" (format nil "~d" (* timeout 1000000))
                             uri))
