@@ -162,8 +162,8 @@
            (probe-uri (if needs-proxy
                           (m3u-data:transform-uri raw-uri :server-url proxy-url)
                           raw-uri))
-           (info (get-stream-info probe-uri :timeout timeout))
-      (format t "[FINGERPRINT] probe-uri: ~a~%" probe-uri))
+           (info (get-stream-info probe-uri :timeout timeout)))
+      (format t "[FINGERPRINT] probe-uri: ~a~%" probe-uri)
     ;; Store raw and base64 fingerprint
     (multiple-value-bind (fingerprint raw-json) (compute-fingerprint info)
       (when fingerprint
