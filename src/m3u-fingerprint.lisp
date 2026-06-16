@@ -17,7 +17,7 @@
   "Run ffprobe on URI and return the JSON output as a string, or NIL on failure.
    Uses the system 'timeout' command to kill ffprobe if it exceeds TIMEOUT seconds."
   (handler-case
-      (let* ((command (list "timeout" (format nil "~d" timeout)
+      (let* ((command (list "timeout" (format nil "~d" (+ timeout 5))
                             "ffprobe"
                             "-v" "quiet"
                             "-print_format" "json"
@@ -27,9 +27,11 @@
                             "-analyzeduration" (format nil "~d" (* timeout 1000000))
                             "-probesize" (format nil "~d" (* timeout 1000000))
                             uri))
+             (cmd-str (format nil "~{~a ~}" command))
              (output (uiop:run-program command
                                        :output :string
                                        :ignore-error-status t)))
+        (format t "[FINGERPRINT] cmd: ~a~%" cmd-str)
         (if (and output (> (length output) 0))
             output
             (format t "[FINGERPRINT] ffprobe returned empty for ~a~%" uri)))
