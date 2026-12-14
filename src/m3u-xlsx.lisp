@@ -131,7 +131,7 @@
     (replace-string-once
      styled-xml
      "</sheetData>"
-     "</sheetData><sheetProtection sheet=\"1\" objects=\"0\" scenarios=\"0\" selectLockedCells=\"1\" selectUnlockedCells=\"1\"/>")))
+     "</sheetData><sheetProtection sheet=\"1\" objects=\"0\" scenarios=\"0\" selectLockedCells=\"0\" selectUnlockedCells=\"0\"/>")))
 
 (defun add-unlocked-xlsx-cell-style (styles-xml)
   (let ((styles-xml
@@ -230,16 +230,19 @@
   "Protect the ID column on every worksheet listed in SHEET-COLUMNS."
   (when sheet-columns
     (let* ((target-path (pathname output-path))
-           (temporary-path
-             (make-pathname :name (format nil "~a-channel-id"
-                                          (pathname-name target-path))
-                            :defaults target-path))
+           (temporary-path nil)
            (source-zip (zip:open-zipfile target-path))
            (source-open-p t)
            (styles-found nil)
            (protected-count 0))
       (unwind-protect
-           (let ((worksheet-entries
+           (progn
+             (setf temporary-path
+                   (uiop:tmpize-pathname
+                    (make-pathname :name (format nil "~a-channel-id"
+                                                 (pathname-name target-path))
+                                   :defaults target-path)))
+             (let ((worksheet-entries
                    (mapcar (lambda (sheet-column)
                              (cons (worksheet-entry-for-name source-zip (car sheet-column))
                                    (cdr sheet-column)))
@@ -276,10 +279,10 @@
                (error "Could not add XLSX unlocked cell style in ~a" output-path))
              (zip:close-zipfile source-zip)
              (setf source-open-p nil)
-             (uiop:rename-file-overwriting-target temporary-path target-path))
+             (uiop:rename-file-overwriting-target temporary-path target-path)))
         (when source-open-p
           (zip:close-zipfile source-zip))
-        (when (probe-file temporary-path)
+        (when (and temporary-path (probe-file temporary-path))
           (delete-file temporary-path)))))
   output-path)
 

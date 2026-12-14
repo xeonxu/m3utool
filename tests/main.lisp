@@ -180,6 +180,10 @@
                  "The reserved ID column should follow URI")
              (ok (search "<sheetProtection" worksheet-xml)
                  "The generated worksheet should be protected")
+             (ok (search "selectLockedCells=\"0\"" worksheet-xml)
+                 "The worksheet should allow selecting locked cells")
+             (ok (search "selectUnlockedCells=\"0\"" worksheet-xml)
+                 "The worksheet should allow selecting unlocked cells")
              (ok (search "<c s=\"1\" r=\"A1\"" worksheet-xml)
                  "Non-ID header cells should use the unlocked style")
              (ok (search "<c s=\"1\" r=\"B2\"" worksheet-xml)
@@ -212,6 +216,47 @@
                    "Other dynamic attributes should remain unchanged"))))
       (when (probe-file test-file)
         (delete-file test-file)))))
+
+(deftest test-xlsx-writer-does-not-overwrite-existing-temp-path
+  (let ((test-file nil)
+        (collision-file nil)
+        (collision-file-created-p nil)
+        (sentinel "preserve this file")
+        (item (make-instance 'm3u-data::playlist-item
+                             :title "Temp path collision"
+                             :uri "rtp://239.1.1.1:5000")))
+    (unwind-protect
+         (progn
+           (setf test-file
+                 (uiop:tmpize-pathname
+                  (merge-pathnames "test-xlsx-temp-collision.xlsx"
+                                   (uiop:temporary-directory))))
+           (setf collision-file
+                 (make-pathname :name (format nil "~a-channel-id"
+                                              (pathname-name test-file))
+                                :defaults test-file))
+           (with-open-file (stream collision-file
+                                   :direction :output
+                                   :if-exists :error
+                                   :if-does-not-exist :create
+                                   :external-format :utf-8)
+             (setf collision-file-created-p t)
+             (write-line sentinel stream))
+           (m3u-xlsx:write-xlsx-items (list item) test-file)
+           (ok (and (probe-file collision-file)
+                    (with-open-file (stream collision-file
+                                            :direction :input
+                                            :external-format :utf-8)
+                      (string= sentinel (read-line stream))))
+               "Protection should not overwrite the previous fixed temporary path")
+           (ok (= 1 (length (m3u-xlsx:read-xlsx-items test-file)))
+               "The output workbook should remain readable"))
+      (when (and test-file (probe-file test-file))
+        (delete-file test-file))
+      (when (and collision-file-created-p
+                 collision-file
+                 (probe-file collision-file))
+        (delete-file collision-file)))))
 
 (deftest test-xlsx-rejects-invalid-channel-ids
   (let ((test-file (format nil "~a/test-invalid-channel-id.xlsx" (uiop:temporary-directory)))
@@ -434,6 +479,12 @@
                  "The unselected database sheet should remain protected")
              (ok (search "sheetProtection" shanghai-xml)
                  "The selected non-first database sheet should be protected")
+             (ok (and (search "selectLockedCells=\"0\"" beijing-xml)
+                      (search "selectUnlockedCells=\"0\"" beijing-xml))
+                 "The unselected sheet should allow selecting locked and unlocked cells")
+             (ok (and (search "selectLockedCells=\"0\"" shanghai-xml)
+                      (search "selectUnlockedCells=\"0\"" shanghai-xml))
+                 "The selected sheet should allow selecting locked and unlocked cells")
              (ok (and beijing-id-cell
                       (not (cl-ppcre:scan "\\ss=\"1\"" beijing-id-cell)))
                  "The unselected sheet's channel ID cell should remain locked")
