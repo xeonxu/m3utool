@@ -28,23 +28,30 @@
 
 ** convert — 格式转换
 
-  在 M3U 播放列表和 XLSX 电子表格之间互相转换，支持直播源 URI 代理前缀的剥离或重写。
+  在 M3U 播放列表和 XLSX 电子表格之间互相转换，支持 URI 代理前缀剥离或重写。写入多 Sheet 工作簿时，使用 =--output-sheet= 指定目标 Sheet；目标不存在时新建，已存在时仅替换该 Sheet，其他 Sheet 保留。不指定时写入默认 =Channel List=，适合新建或单 Sheet 文件，不用于保留已有多 Sheet 工作簿。
 
   #+begin_src sh
-  # M3U → XLSX
-  m3utool convert -i in.m3u -o out.xlsx
+  # M3U → XLSX（默认写入 Channel List）
+  m3utool convert -i channels.m3u -o channels.xlsx
 
-  # M3U → M3U (添加代理前缀)
-  m3utool convert -i in.m3u -o out.m3u -S http://192.168.1.1:8080/rtp/
+  # 从不同 M3U 创建多个区域 Sheet；第二条命令会在已有工作簿中新增 Sheet
+  m3utool convert -i beijing.m3u -o regions.xlsx --output-sheet "Beijing"
+  m3utool convert -i shanghai.m3u -o regions.xlsx --output-sheet "Shanghai"
 
-  # XLSX → M3U (剥离代理前缀)
-  m3utool convert -i db.xlsx -o clean.m3u -s
+  # 列出 Sheet，并导出指定区域
+  m3utool convert -i regions.xlsx --list-sheets
+  m3utool convert -i regions.xlsx --sheet "Shanghai" -o shanghai.m3u
 
-  # 指定 Sheet 读写（多 Sheet 支持）
-  m3utool convert -i db.xlsx -o out.m3u --sheet "Shanghai"
+  # 用新 M3U 替换目标 Sheet 的频道数据，其他 Sheet 保留
+  m3utool convert -i shanghai-new.m3u -o regions.xlsx --output-sheet "Shanghai"
 
-  # 列出 XLSX 中所有 Sheet 名称
-  m3utool convert -i db.xlsx --list-sheets
+  # M3U 添加代理前缀；XLSX 导出时剥离代理前缀
+  m3utool convert -i channels.m3u -o proxied.m3u -S http://192.168.1.1:8080/rtp/
+  m3utool convert -i regions.xlsx --sheet "Shanghai" -o clean.m3u -s
+
+  # 为缺少指纹的频道补充流指纹（代理仅用于指纹访问）
+  m3utool convert -i channels.m3u -o fingerprinted.xlsx --fingerprint \
+      --fingerprint-proxy http://192.168.0.5:7088/udp/
   #+end_src
 
 ** update — 频道数据库更新
@@ -53,17 +60,20 @@
 
   =channel-id= 由程序生成并保持稳定。包含该列的工作簿要求 ID 有效且唯一；没有该列的旧数据库可读取，并在首次写回时补齐。不要手动修改该值；工作表保护仅用于防止误改，不是防篡改机制。M3U 导入会忽略 =channel-id=，M3U 导出不会包含它。
 
-  更新已有工作簿的命名 Sheet 时，只替换目标 Sheet 的频道数据，其他 Sheet 的名称及频道记录保留；所有包含 =channel-id= 列的数据库 Sheet 均保持 ID 列保护。地区需要通过 =-s/--sheet= 手动选择，不会从 =group-title= 自动推断。
+  写入已有工作簿时，=convert --output-sheet= 替换目标 Sheet 的频道数据，=update --sheet= 则先合并新旧频道再回写；两者都会保留其他 Sheet。操作多 Sheet 数据库时必须显式指定目标 Sheet。所有包含 =channel-id= 列的数据库 Sheet 均维持 ID 列保护。地区必须手动选择，不会从 =group-title= 自动推断。
 
   #+begin_src sh
-  # 合并扫描结果到数据库
+  # 单 Sheet 数据库：更新默认 Sheet（多 Sheet 数据库请显式指定 =--sheet=）
   m3utool update -i scan.m3u -d core.xlsx
 
-  # 指定目标 Sheet
-  m3utool update -i scan.m3u -d core.xlsx -s "Shanghai"
+  # 将扫描结果合并到指定区域 Sheet
+  m3utool update -i scan.m3u -d regions.xlsx --sheet "Shanghai"
 
-  # 指定输入 Sheet
-  m3utool update -i scan.xlsx -d core.xlsx --input-sheet "New"
+  # 从输入 XLSX 的指定 Sheet 读取，合并到数据库的指定 Sheet
+  m3utool update -i scan.xlsx --input-sheet "New" -d regions.xlsx --sheet "Shanghai"
+
+  # 强制仅按标题匹配
+  m3utool update -i manual.m3u -d regions.xlsx --sheet "Shanghai" --by-title
   #+end_src
 
 ** check — 并发存活检测
@@ -71,7 +81,7 @@
   通过 HTTP 请求并发检测直播源是否存活。支持文件输入和 URL 列表输入。
 
   #+begin_src sh
-  # 检查 M3U 文件中的链接，保存存活项
+  # 检查 M3U 文件中的链接并保存存活项
   m3utool check -i playlist.m3u -o alive.m3u
 
   # 检查指定 URL 列表
@@ -79,6 +89,10 @@
 
   # 自定义超时和并发数
   m3utool check -i playlist.m3u -o alive.m3u -t 5 -w 10
+
+  # 检查 HTTP 播放列表，并为存活项获取指纹
+  m3utool check -i http-playlist.m3u -o alive.xlsx --fingerprint \
+      -P http://192.168.0.5:7088/udp/
   #+end_src
 
 ** scan — IP 地址段扫描
@@ -104,6 +118,10 @@
   m3utool scan -r 233.18.204.0/24 -p 5140 \
       -P http://192.168.0.5:7088/udp/ -v -t 10 -w 4 -o scan.m3u
 
+  # 扫描并为存活频道提取流指纹
+  m3utool scan -r 239.1.1.0/24 -p 5000 \
+      -P http://192.168.0.5:7088/udp/ --fingerprint -o scan.xlsx
+
   # 仅检查 HTTP headers（快速但不检测实际流数据）
   m3utool scan -r 239.1.1.0/24 -p 5000 \
       -P http://proxy:7088/udp/ --no-stream-check -o scan.m3u
@@ -117,6 +135,7 @@
 
   | 选项                | 说明                                            | 默认值 |
   |---------------------+-------------------------------------------------+--------|
+  | =-i= / =--input=    | 从 M3U/XLSX 读取待扫描 URI（XLSX 默认首个 Sheet） | -      |
   | =-r= / =--range=    | CIDR 地址段                                     | -      |
   | =--start-ip=        | 起始 IP                                         | -      |
   | =--end-ip=          | 结束 IP                                         | -      |
@@ -130,6 +149,7 @@
   | =-t= / =--timeout=  | 连接超时 (秒)                                   | 5      |
   | =-w= / =--workers=  | 并发数                                           | 2      |
   | =-v= / =--verbose=  | 输出每个 URI 的检测详情                          | no     |
+  | =--fingerprint=     | 为存活频道获取流指纹 (ffprobe)                  | no     |
   | =--no-stream-check= | 跳过流数据读取 (仅检查 HTTP headers)             | no     |
 
   Scan 检测逻辑：
