@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-13
+goal: Preserve a dated snapshot of the initial OpenSpec specifications without
+  re-merging already published specs
+skip_specs: true
