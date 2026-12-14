@@ -11,6 +11,8 @@
   :depends-on ("clingon"
                "cl-ppcre"
                "cl-excel"
+               "zip"
+               "flexi-streams"
                "alexandria"
                "str"
                "dexador"

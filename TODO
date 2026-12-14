@@ -8,7 +8,8 @@
 - State "DONE"       from "TODO"       [2026-03-09 Mon 20:55]
 * DONE Suppport multisheets and can convert selected sheet to m3u.
 - State "DONE"       from "TODO"       [2026-06-07 Sun 21:00]
-* TODO Use different sheets to store channels from different areas.
+* DONE Use different sheets to store channels from different areas.
+- State "DONE"       from "TODO"       [2026-12-14 Mon]
 * TODO EPG and logo store in different sheets for common use.
 * DONE Add Scan subcommand to scan available channels by providing address ranges. Support multicast and unicast.
   Also supports -i for scanning URIs from input files (absorbs check command).

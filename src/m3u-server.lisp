@@ -12,7 +12,8 @@
       (let ((attr-str ""))
         ;; Reconstruct the attributes string
         (maphash (lambda (k v)
-                   (when (and k v)
+                   (when (and k v
+                              (not (and (stringp k) (string-equal k "channel-id"))))
                      (setf attr-str (concatenate 'string attr-str (format nil " ~a=\"~a\"" k v)))))
                  (m3u-data:item-attributes item))
         ;; Write the EXTINF line and the URI

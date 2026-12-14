@@ -13,7 +13,9 @@
            :items-to-m3u
            :save-items-to-m3u
            :flexible-csv-row-to-item
-           :merge-items))
+           :merge-items
+           :channel-id-valid-p
+           :ensure-channel-ids))
 
 (in-package :m3u-data)
 
@@ -36,6 +38,54 @@
     :initform (make-hash-table :test 'equal)
     :accessor item-attributes
     :documentation "Stores all key-value pairs like tvg-id, group-title, etc.")))
+
+(defun channel-id-valid-p (id)
+  "Return true when ID is a UUID string."
+  (and (stringp id)
+       (= (length id) 36)
+       (loop for index from 0 below 36
+             always (if (member index '(8 13 18 23))
+                        (char= (char id index) #\-)
+                        (digit-char-p (char id index) 16)))))
+
+(defun generate-channel-id ()
+  "Generate a random version 4 UUID string."
+  (let ((octets (ironclad:random-data 16)))
+    (setf (aref octets 6) (logior #x40 (logand #x0f (aref octets 6)))
+          (aref octets 8) (logior #x80 (logand #x3f (aref octets 8))))
+    (let ((hex (format nil "~(~{~2,'0X~}~)" (coerce octets 'list))))
+      (format nil "~a-~a-~a-~a-~a"
+              (subseq hex 0 8)
+              (subseq hex 8 12)
+              (subseq hex 12 16)
+              (subseq hex 16 20)
+              (subseq hex 20 32)))))
+
+(defun ensure-channel-ids (items)
+  "Assign missing channel IDs and reject invalid or duplicate IDs in ITEMS."
+  (let ((seen (make-hash-table :test 'equal)))
+    (dolist (item items)
+      (let ((id (gethash "channel-id" (item-attributes item))))
+        (unless (or (null id)
+                    (and (stringp id) (zerop (length id))))
+          (unless (channel-id-valid-p id)
+            (error "Invalid channel-id: ~s" id))
+          (let ((normalized-id (string-downcase id)))
+            (when (gethash normalized-id seen)
+              (error "Duplicate channel-id: ~a" id))
+            (setf (gethash normalized-id seen) t)))))
+    (dolist (item items)
+      (let* ((attributes (item-attributes item))
+             (id (gethash "channel-id" attributes)))
+        (when (or (null id)
+                  (and (stringp id) (zerop (length id))))
+          (let ((new-id (loop for candidate = (generate-channel-id)
+                              for normalized-id = (string-downcase candidate)
+                              unless (gethash normalized-id seen)
+                                do (setf (gethash normalized-id seen) t)
+                                   (return candidate))))
+            (setf (gethash "channel-id" attributes) new-id)))))
+    items))
 
 (defun parse-extinf-line (line item)
   "Ultimate enhanced version: supports unquoted attributes, mixed separators, and unified lowercase Keys"
@@ -67,7 +117,7 @@
     (let ((final-key (string-downcase key)) ;; Force Key to lowercase
           (final-val (or val-quoted val-unquoted))) ;; Take the matched value
 
-      (when final-val
+      (when (and final-val (not (string= final-key "channel-id")))
         (setf (gethash final-key (item-attributes item)) final-val)))))
 
 (defun parse-m3u-file (filepath)
@@ -151,7 +201,8 @@
       ;; Build attribute string: key="val" key2="val2"
       (let ((attr-str ""))
         (maphash (lambda (k v)
-                   (setf attr-str (concatenate 'string attr-str (format nil " ~a=\"~a\"" k v))))
+                   (unless (and (stringp k) (string-equal k "channel-id"))
+                     (setf attr-str (concatenate 'string attr-str (format nil " ~a=\"~a\"" k v)))))
                  (item-attributes item))
 
         ;; Write #EXTINF line
@@ -174,7 +225,8 @@
       (let ((attr-str ""))
         (maphash (lambda (k v)
                    ;; Only write when both key and value have content
-                   (when (and k v)
+                   (when (and k v
+                              (not (and (stringp k) (string-equal k "channel-id"))))
                      (setf attr-str
                            (concatenate 'string attr-str
                                         (format nil " ~a=\"~a\"" k v)))))
@@ -214,6 +266,10 @@
                 ;; URI column
                 ((string-equal clean-header "URI")
                  (setf (item-uri item) clean-value))
+                ;; Reserved channel identity column
+                ((string-equal clean-header "channel-id")
+                 (when (> (length clean-value) 0)
+                   (setf (gethash "channel-id" (item-attributes item)) clean-value)))
                 ;; Everything else is an attribute
                 ((> (length clean-header) 0)
                  (setf (gethash (string-downcase clean-header) (item-attributes item))
@@ -228,11 +284,12 @@
      - Otherwise fall back to title matching.
    When BY-TITLE is T: use only title matching (original behavior).
 
-   If a channel exists but has a different URI, append the new URI into
-   the attributes (e.g., as 'uri-2', 'uri-3')."
+   Existing channel IDs are preserved and new records receive IDs. If a
+   channel exists but has a different URI, append it as an alternate URI."
   (let ((item-map (make-hash-table :test 'equal))
         (fp-map (make-hash-table :test 'equal))
         (result '()))
+    (ensure-channel-ids existing-items)
 
     ;; 1. Index existing items by title; also by fingerprint if available
     (dolist (item existing-items)
@@ -281,7 +338,8 @@
 
             ;; Case B: Completely new channel, append to the end and update the index
             (progn
+              (ensure-channel-ids (list new-item))
               (setf (gethash (item-title new-item) item-map) new-item)
               (setf result (append result (list new-item)))))))
 
-    result))
+    (ensure-channel-ids result)))

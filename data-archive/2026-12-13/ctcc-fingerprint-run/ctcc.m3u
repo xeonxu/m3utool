@@ -1,0 +1,373 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="百事通4K (电影)" group-title="影视;高清;4K" resolution="3840x2160",百事通4K (电影)「4K」
+http://192.168.0.5:7088/udp/233.18.204.169:5140
+#EXTINF:-1 tvg-name="百事通4K (动物)" group-title="影视;高清;4K" resolution="3840x2160",百事通4K (动物)「4K」
+http://192.168.0.5:7088/udp/233.18.204.170:5140
+#EXTINF:-1 tvg-name="百事通4K (卡通)" group-title="卡通;高清;4K" resolution="3840x2160",百事通4K (卡通)「4K」
+http://192.168.0.5:7088/udp/233.18.204.171:5140
+#EXTINF:-1 tvg-name="CHC动作电影" tvg-logo="https://epg.deny.vip/szpd/CHC3.png" group-title="影视;高清" resolution="1920x1080",CHC动作电影HD
+http://192.168.0.5:7088/udp/233.18.204.174:5140
+#EXTINF:-1 tvg-name="CHC家庭影院" tvg-logo="https://epg.deny.vip/szpd/CHC2.png" group-title="影视;高清" resolution="1920x1080",CHC家庭影院HD
+http://192.168.0.5:7088/udp/233.18.204.173:5140
+#EXTINF:-1 tvg-name="CHC影迷电影" tvg-logo="https://epg.deny.vip/szpd/CHC1.png" group-title="影视;高清" resolution="1920x1080",CHC影迷电影HD
+http://192.168.0.5:7088/udp/233.18.204.175:5140
+#EXTINF:-1 tvg-name="新闻综合" tvg-logo="https://epg.deny.vip/df/新闻综合.png" group-title="地方;标清" resolution="720x576",新闻综合
+http://192.168.0.5:7088/udp/233.18.204.189:5140
+#EXTINF:-1 tvg-name="新闻综合" tvg-logo="https://epg.deny.vip/df/新闻综合.png" group-title="地方;高清" resolution="1920x1080",新闻综合HD
+http://192.168.0.5:7088/udp/233.18.204.57:5140
+#EXTINF:-1 tvg-name="五星体育" tvg-logo="https://epg.deny.vip/df/五星体育.png" group-title="地方;体育;标清" resolution="720x576",五星体育
+http://192.168.0.5:7088/udp/233.18.204.6:5140
+#EXTINF:-1 tvg-name="五星体育" tvg-logo="https://epg.deny.vip/df/五星体育.png" group-title="地方;体育;高清" resolution="1920x1080",五星体育HD
+http://192.168.0.5:7088/udp/233.18.204.58:5140
+#EXTINF:-1 tvg-name="游戏风云" tvg-logo="https://epg.deny.vip/df/游戏风云.png" group-title="地方;标清" resolution="720x576",游戏风云
+http://192.168.0.5:7088/udp/233.18.204.13:5140
+#EXTINF:-1 tvg-name="游戏风云" tvg-logo="https://epg.deny.vip/df/游戏风云.png" group-title="地方;高清" resolution="1920x1080",游戏风云HD
+http://192.168.0.5:7088/udp/233.18.204.44:5140
+#EXTINF:-1 tvg-name="云南卫视" tvg-logo="https://epg.deny.vip/ws/yunnan.png" group-title="卫视:标清" resolution="720x576",云南卫视
+http://192.168.0.5:7088/udp/233.18.204.136:5140
+#EXTINF:-1 tvg-name="云南卫视" tvg-logo="https://epg.deny.vip/ws/yunnan.png" group-title="卫视;高清" resolution="1920x1080",云南卫视HD
+http://192.168.0.5:7088/udp/233.18.204.106:5140
+#EXTINF:-1 tvg-name="欢笑剧场" tvg-logo="https://epg.deny.vip/df/欢笑剧场4K.png" group-title="地方;高清;4K;高码" resolution="3840x2160",欢笑剧场 4K
+http://192.168.0.5:7088/udp/233.18.204.205:5140
+#EXTINF:-1 tvg-name="欢笑剧场" tvg-logo="https://epg.deny.vip/df/欢笑剧场4K.png" group-title="地方;高清;4K;高码" resolution="3840x2160",欢笑剧场 4K
+http://192.168.0.5:7088/udp/233.18.204.50:5140
+#EXTINF:-1 tvg-name="欢笑剧场" tvg-logo="https://epg.deny.vip/df/欢笑剧场4K.png" group-title="地方;高清;4K" resolution="3840x2160",欢笑剧场 4K 普通4K
+http://192.168.0.5:7088/udp/233.18.204.115:5140
+#EXTINF:-1 tvg-name="怀旧剧场" tvg-logo="https://epg.deny.vip/cctv/CCTV-HJJC.png" group-title="央视;高清" resolution="1920x1080",怀旧剧场HD
+http://192.168.0.5:7088/udp/233.18.204.182:5140
+#EXTINF:-1 tvg-name="哈哈炫动" tvg-logo="https://epg.deny.vip/df/哈哈炫动.png" group-title="标清;卡通" resolution="720x576",哈哈炫动
+http://192.168.0.5:7088/udp/233.18.204.7:5140
+#EXTINF:-1 tvg-name="哈哈炫动" tvg-logo="https://epg.deny.vip/df/哈哈炫动.png" group-title="地方;卡通;高清" resolution="1920x1080",哈哈炫动HD
+http://192.168.0.5:7088/udp/233.18.204.54:5140
+#EXTINF:-1 tvg-name="动漫秀场" tvg-logo="https://epg.deny.vip/df/动漫秀场.png" group-title="地方;卡通;高清" resolution="1920x1080",动漫秀场HD
+http://192.168.0.5:7088/udp/233.18.204.46:5140
+#EXTINF:-1 tvg-name="都市剧场" tvg-logo="https://epg.deny.vip/df/都市剧场.png" group-title="地方;高清" resolution="1920x1080",都市剧场HD
+http://192.168.0.5:7088/udp/233.18.204.48:5140
+#EXTINF:-1 tvg-name="都市频道" tvg-logo="https://epg.deny.vip/df/都市频道.png" group-title="地方;标清" resolution="720x576",都市频道
+http://192.168.0.5:7088/udp/233.18.204.2:5140
+#EXTINF:-1 tvg-name="都市频道" tvg-logo="https://epg.deny.vip/df/都市频道.png" group-title="地方;高清" resolution="1920x1080",都市频道HD
+http://192.168.0.5:7088/udp/233.18.204.53:5140
+#EXTINF:-1 tvg-name="法治天地" tvg-logo="https://epg.deny.vip/df/法治天地.png" group-title="地方;标清" resolution="720x576",法治天地
+http://192.168.0.5:7088/udp/233.18.204.12:5140
+#EXTINF:-1 tvg-name="法治天地" tvg-logo="https://epg.deny.vip/df/法治天地.png" group-title="地方;高清" resolution="1920x1080",法治天地HD
+http://192.168.0.5:7088/udp/233.18.204.49:5140
+#EXTINF:-1 tvg-name="第一财经" tvg-logo="https://epg.deny.vip/df/第一财经.png" group-title="地方;标清" resolution="720x576",第一财经
+http://192.168.0.5:7088/udp/233.18.204.5:5140
+#EXTINF:-1 tvg-name="第一财经" tvg-logo="https://epg.deny.vip/df/第一财经.png" group-title="地方;高清" resolution="1920x1080",第一财经HD
+http://192.168.0.5:7088/udp/233.18.204.59:5140
+#EXTINF:-1 tvg-name="第一剧场" tvg-logo="https://epg.deny.vip/cctv/CCTV-DYJC.png" group-title="央视;影视;高清" resolution="1920x1080",第一剧场HD
+http://192.168.0.5:7088/udp/233.18.204.184:5140
+#EXTINF:-1 tvg-name="东方财经" tvg-logo="https://epg.deny.vip/df/东方财经.png" group-title="地方;高清" resolution="1920x1080",东方财经HD
+http://192.168.0.5:7088/udp/233.18.204.65:5140
+#EXTINF:-1 tvg-name="东方卫视" tvg-logo="https://epg.deny.vip/ws/dongfang.png" group-title="地方;标清" resolution="720x576",东方卫视
+http://192.168.0.5:7088/udp/233.18.204.1:5140
+#EXTINF:-1 tvg-name="东方卫视" tvg-logo="https://epg.deny.vip/ws/dongfang.png" group-title="卫视;高清;4K" resolution="3840x2160",东方卫视4K
+http://192.168.0.5:7088/udp/233.18.204.224:5140
+#EXTINF:-1 tvg-name="东方卫视" tvg-logo="https://epg.deny.vip/ws/dongfang.png" group-title="地方;高清" resolution="1920x1080",东方卫视HD
+http://192.168.0.5:7088/udp/233.18.204.51:5140
+#EXTINF:-1 tvg-name="东方影视" tvg-logo="https://epg.deny.vip/df/东方影视.png" group-title="地方:标清;影视" resolution="720x576",东方影视
+http://192.168.0.5:7088/udp/233.18.204.4:5140
+#EXTINF:-1 tvg-name="东方影视" tvg-logo="https://epg.deny.vip/df/东方影视.png" group-title="地方;影视;高清" resolution="1920x1080",东方影视HD
+http://192.168.0.5:7088/udp/233.18.204.55:5140
+#EXTINF:-1 tvg-name="CCTV 4K" tvg-logo="https://epg.deny.vip/cctv/CCTV-4K.png" group-title="央视;高清;4K;高码" resolution="3840x2160",CCTV 4K
+http://192.168.0.5:7088/udp/233.18.204.204:5140
+#EXTINF:-1 tvg-name="CCTV 4K" tvg-logo="https://epg.deny.vip/cctv/CCTV-4K.png" group-title="央视;高清;4K" resolution="3840x2160",CCTV 4K 普通4K
+http://192.168.0.5:7088/udp/233.18.204.188:5140
+#EXTINF:-1 tvg-name="CCTV-1" tvg-logo="https://epg.deny.vip/cctv/CCTV-1.png" group-title="央视;高清" resolution="1920x1080",CCTV-1
+http://192.168.0.5:7088/udp/233.18.204.168:5140
+#EXTINF:-1 tvg-name="CCTV-1" tvg-logo="https://epg.deny.vip/cctv/CCTV-1.png" group-title="央视;标清" resolution="720x576",CCTV-1
+http://192.168.0.5:7088/udp/233.18.204.20:5140
+#EXTINF:-1 tvg-name="CCTV-1" tvg-logo="https://epg.deny.vip/cctv/CCTV-1.png" group-title="央视;高清" resolution="1920x1080",CCTV-1HD
+http://192.168.0.5:7088/udp/233.18.204.52:5140
+#EXTINF:-1 tvg-name="CCTV-2" tvg-logo="https://epg.deny.vip/cctv/CCTV-2.png" group-title="央视;标清" resolution="720x576",CCTV-2
+http://192.168.0.5:7088/udp/233.18.204.21:5140
+#EXTINF:-1 tvg-name="CCTV-2" tvg-logo="https://epg.deny.vip/cctv/CCTV-2.png" group-title="央视;高清" resolution="1920x1080",CCTV-2HD
+http://192.168.0.5:7088/udp/233.18.204.68:5140
+#EXTINF:-1 tvg-name="CCTV-3" tvg-logo="https://epg.deny.vip/cctv/CCTV-3.png" group-title="央视;标清" resolution="720x576",CCTV-3
+http://192.168.0.5:7088/udp/233.18.204.22:5140
+#EXTINF:-1 tvg-name="CCTV-3" tvg-logo="https://epg.deny.vip/cctv/CCTV-3.png" group-title="央视;高清" resolution="1920x1080",CCTV-3HD
+http://192.168.0.5:7088/udp/233.18.204.69:5140
+#EXTINF:-1 tvg-name="CCTV-4" tvg-logo="https://epg.deny.vip/cctv/CCTV-4.png" group-title="央视;标清" resolution="720x576",CCTV-4
+http://192.168.0.5:7088/udp/233.18.204.23:5140
+#EXTINF:-1 tvg-name="CCTV-4" tvg-logo="https://epg.deny.vip/cctv/CCTV-4.png" group-title="央视;高清" resolution="1920x1080",CCTV-4HD
+http://192.168.0.5:7088/udp/233.18.204.70:5140
+#EXTINF:-1 tvg-name="CCTV-5" tvg-logo="https://epg.deny.vip/cctv/CCTV-5.png" group-title="央视;体育;标清" resolution="720x576",CCTV-5
+http://192.168.0.5:7088/udp/233.18.204.24:5140
+#EXTINF:-1 tvg-name="CCTV-5+" tvg-logo="https://epg.deny.vip/cctv/CCTV-5+.png" group-title="央视;体育;高清" resolution="1920x1080",CCTV-5+HD
+http://192.168.0.5:7088/udp/233.18.204.67:5140
+#EXTINF:-1 tvg-name="CCTV-5" tvg-logo="https://epg.deny.vip/cctv/CCTV-5.png" group-title="央视;体育;高清" resolution="1920x1080",CCTV-5HD
+http://192.168.0.5:7088/udp/233.18.204.71:5140
+#EXTINF:-1 tvg-name="CCTV-6" tvg-logo="https://epg.deny.vip/cctv/CCTV-6.png" group-title="央视;影视;标清" resolution="720x576",CCTV-6
+http://192.168.0.5:7088/udp/233.18.204.25:5140
+#EXTINF:-1 tvg-name="CCTV-6" tvg-logo="https://epg.deny.vip/cctv/CCTV-6.png" group-title="央视;影视;高清" resolution="1920x1080",CCTV-6HD
+http://192.168.0.5:7088/udp/233.18.204.72:5140
+#EXTINF:-1 tvg-name="CCTV-7" tvg-logo="https://epg.deny.vip/cctv/CCTV-7.png" group-title="央视;标清" resolution="720x576",CCTV-7
+http://192.168.0.5:7088/udp/233.18.204.26:5140
+#EXTINF:-1 tvg-name="CCTV-7" tvg-logo="https://epg.deny.vip/cctv/CCTV-7.png" group-title="央视;高清" resolution="1920x1080",CCTV-7HD
+http://192.168.0.5:7088/udp/233.18.204.73:5140
+#EXTINF:-1 tvg-name="CCTV-8" tvg-logo="https://epg.deny.vip/cctv/CCTV-8.png" group-title="央视;标清" resolution="720x576",CCTV-8
+http://192.168.0.5:7088/udp/233.18.204.27:5140
+#EXTINF:-1 tvg-name="CCTV-8" tvg-logo="https://epg.deny.vip/cctv/CCTV-8.png" group-title="央视;高清" resolution="1920x1080",CCTV-8HD
+http://192.168.0.5:7088/udp/233.18.204.74:5140
+#EXTINF:-1 tvg-name="CCTV-9" tvg-logo="https://epg.deny.vip/cctv/CCTV-9.png" group-title="央视;标清" resolution="720x576",CCTV-9
+http://192.168.0.5:7088/udp/233.18.204.40:5140
+#EXTINF:-1 tvg-name="CCTV-9" tvg-logo="https://epg.deny.vip/cctv/CCTV-9.png" group-title="央视;高清" resolution="1920x1080",CCTV-9HD
+http://192.168.0.5:7088/udp/233.18.204.75:5140
+#EXTINF:-1 tvg-name="CCTV-10" tvg-logo="https://epg.deny.vip/cctv/CCTV-10.png" group-title="央视;标清" resolution="720x576",CCTV-10
+http://192.168.0.5:7088/udp/233.18.204.29:5140
+#EXTINF:-1 tvg-name="CCTV-10" tvg-logo="https://epg.deny.vip/cctv/CCTV-10.png" group-title="央视;高清" resolution="1920x1080",CCTV-10HD
+http://192.168.0.5:7088/udp/233.18.204.76:5140
+#EXTINF:-1 tvg-name="CCTV-11" tvg-logo="https://epg.deny.vip/cctv/CCTV-11.png" group-title="央视;标清" resolution="720x576",CCTV-11
+http://192.168.0.5:7088/udp/233.18.204.30:5140
+#EXTINF:-1 tvg-name="CCTV-11" tvg-logo="https://epg.deny.vip/cctv/CCTV-11.png" group-title="央视;高清" resolution="1920x1080",CCTV-11HD
+http://192.168.0.5:7088/udp/233.18.204.77:5140
+#EXTINF:-1 tvg-name="CCTV-12" tvg-logo="https://epg.deny.vip/cctv/CCTV-12.png" group-title="央视;标清" resolution="720x576",CCTV-12
+http://192.168.0.5:7088/udp/233.18.204.31:5140
+#EXTINF:-1 tvg-name="CCTV-12" tvg-logo="https://epg.deny.vip/cctv/CCTV-12.png" group-title="央视;高清" resolution="1920x1080",CCTV-12HD
+http://192.168.0.5:7088/udp/233.18.204.78:5140
+#EXTINF:-1 tvg-name="CCTV-13" tvg-logo="https://epg.deny.vip/cctv/CCTV-13.png" group-title="央视;标清" resolution="720x576",CCTV-13
+http://192.168.0.5:7088/udp/233.18.204.32:5140
+#EXTINF:-1 tvg-name="CCTV-13" tvg-logo="https://epg.deny.vip/cctv/CCTV-13.png" group-title="央视;高清" resolution="1920x1080",CCTV-13HD
+http://192.168.0.5:7088/udp/233.18.204.79:5140
+#EXTINF:-1 tvg-name="CCTV-14" tvg-logo="https://epg.deny.vip/cctv/CCTV-14.png" group-title="央视;标清" resolution="720x576",CCTV-14
+http://192.168.0.5:7088/udp/233.18.204.33:5140
+#EXTINF:-1 tvg-name="CCTV-14" tvg-logo="https://epg.deny.vip/cctv/CCTV-14.png" group-title="央视;高清" resolution="1920x1080",CCTV-14HD
+http://192.168.0.5:7088/udp/233.18.204.80:5140
+#EXTINF:-1 tvg-name="CCTV-15" tvg-logo="https://epg.deny.vip/cctv/CCTV-15.png" group-title="央视;标清" resolution="720x576",CCTV-15
+http://192.168.0.5:7088/udp/233.18.204.34:5140
+#EXTINF:-1 tvg-name="CCTV-15" tvg-logo="https://epg.deny.vip/cctv/CCTV-15.png" group-title="央视;高清" resolution="1920x1080",CCTV-15HD
+http://192.168.0.5:7088/udp/233.18.204.81:5140
+#EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://epg.deny.vip/cctv/CCTV-16.png" group-title="央视;体育;4K;高码" resolution="3840x2160",CCTV-16 4K
+http://192.168.0.5:7088/udp/233.18.204.215:5140
+#EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://epg.deny.vip/cctv/CCTV-16.png" group-title="央视;体育;高清;4K" resolution="3840x2160",CCTV-16 普通4K
+http://192.168.0.5:7088/udp/233.18.204.114:5140
+#EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://epg.deny.vip/cctv/CCTV-16.png" group-title="央视;体育;高清" resolution="1920x1080",CCTV-16HD
+http://192.168.0.5:7088/udp/233.18.204.82:5140
+#EXTINF:-1 tvg-name="CCTV-17" tvg-logo="https://epg.deny.vip/cctv/CCTV-17.png" group-title="央视;标清" resolution="720x576",CCTV-17
+http://192.168.0.5:7088/udp/233.18.204.35:5140
+#EXTINF:-1 tvg-name="CCTV-17" tvg-logo="https://epg.deny.vip/cctv/CCTV-17.png" group-title="央视;高清" resolution="1920x1080",CCTV-17HD
+http://192.168.0.5:7088/udp/233.18.204.83:5140
+#EXTINF:-1 tvg-name="CETV-1" tvg-logo="https://epg.deny.vip/cctv/CETV-1.png" group-title="标清" resolution="720x576",CETV-1
+http://192.168.0.5:7088/udp/233.18.204.153:5140
+#EXTINF:-1 tvg-name="CETV-1" tvg-logo="https://epg.deny.vip/cctv/CETV-1.png" group-title="卫视;高清" resolution="1920x1080",CETV-1HD
+http://192.168.0.5:7088/udp/233.18.204.98:5140
+#EXTINF:-1 tvg-name="CETV-2" tvg-logo="https://epg.deny.vip/cctv/CETV-2.png" group-title="标清" resolution="720x576",CETV-2
+http://192.168.0.5:7088/udp/233.18.204.154:5140
+#EXTINF:-1 tvg-name="CETV-4" tvg-logo="https://epg.deny.vip/cctv/CETV-4.png" group-title="卫视;高清" resolution="1920x1080",CETV-4HD
+http://192.168.0.5:7088/udp/233.18.204.111:5140
+#EXTINF:-1 tvg-name="CGTN" tvg-logo="https://epg.deny.vip/cctv/CGTN.png" group-title="标清" resolution="720x576",CGTN
+http://192.168.0.5:7088/udp/233.18.204.28:5140
+#EXTINF:-1 tvg-name="安徽卫视" tvg-logo="https://epg.deny.vip/ws/anhui.png" group-title="卫视:标清" resolution="720x576",安徽卫视
+http://192.168.0.5:7088/udp/233.18.204.127:5140
+#EXTINF:-1 tvg-name="安徽卫视" tvg-logo="https://epg.deny.vip/ws/anhui.png" group-title="卫视;高清" resolution="1920x1080",安徽卫视HD
+http://192.168.0.5:7088/udp/233.18.204.93:5140
+#EXTINF:-1 tvg-name="北京卫视" tvg-logo="https://epg.deny.vip/ws/beijing.png" group-title="卫视:标清" resolution="720x576",北京卫视
+http://192.168.0.5:7088/udp/233.18.204.118:5140
+#EXTINF:-1 tvg-name="北京卫视" tvg-logo="https://epg.deny.vip/ws/beijing.png" group-title="卫视:标清" resolution="720x576",北京卫视
+http://192.168.0.5:7088/udp/233.18.204.210:5140
+#EXTINF:-1 tvg-name="北京卫视" tvg-logo="https://epg.deny.vip/ws/beijing.png" group-title="卫视;高清;4K" resolution="3840x2160",北京卫视 4K
+http://192.168.0.5:7088/udp/233.18.204.209:5140
+#EXTINF:-1 tvg-name="北京卫视" tvg-logo="https://epg.deny.vip/ws/beijing.png" group-title="卫视;高清" resolution="1920x1080",北京卫视HD
+http://192.168.0.5:7088/udp/233.18.204.87:5140
+#EXTINF:-1 tvg-name="兵器科技" tvg-logo="https://epg.deny.vip/cctv/CCTV-BQKJ.png" group-title="央视;高清" resolution="1920x1080",兵器科技HD
+http://192.168.0.5:7088/udp/233.18.204.178:5140
+#EXTINF:-1 tvg-name="兵团卫视" tvg-logo="https://epg.deny.vip/ws/bingtuan.png" group-title="卫视:标清" resolution="720x576",兵团卫视
+http://192.168.0.5:7088/udp/233.18.204.148:5140
+#EXTINF:-1 tvg-name="兵团卫视" tvg-logo="https://epg.deny.vip/ws/bingtuan.png" group-title="卫视;高清" resolution="1920x1080",兵团卫视HD
+http://192.168.0.5:7088/udp/233.18.204.221:5140
+#EXTINF:-1 tvg-name="财富天下" tvg-logo="https://epg.deny.vip/df/财富天下.png" group-title="地方;标清" resolution="720x576",财富天下
+http://192.168.0.5:7088/udp/233.18.204.41:5140
+#EXTINF:-1 tvg-name="茶频道" tvg-logo="https://epg.deny.vip/df/茶频道.png" group-title="卫视;高清" resolution="1920x1080",茶频道HD
+http://192.168.0.5:7088/udp/233.18.204.43:5140
+#EXTINF:-1 tvg-name="东南卫视" tvg-logo="https://epg.deny.vip/ws/dongnan.png" group-title="卫视:标清" resolution="720x576",东南卫视
+http://192.168.0.5:7088/udp/233.18.204.128:5140
+#EXTINF:-1 tvg-name="东南卫视" tvg-logo="https://epg.deny.vip/ws/dongnan.png" group-title="卫视;高清" resolution="1920x1080",东南卫视HD
+http://192.168.0.5:7088/udp/233.18.204.94:5140
+#EXTINF:-1 tvg-name="风云剧场" tvg-logo="https://epg.deny.vip/cctv/CCTV-FYJC.png" group-title="央视;影视;高清" resolution="1920x1080",风云剧场HD
+http://192.168.0.5:7088/udp/233.18.204.183:5140
+#EXTINF:-1 tvg-name="风云音乐" tvg-logo="https://epg.deny.vip/cctv/CCTV-FYYY.png" group-title="央视;高清" resolution="1920x1080",风云音乐HD
+http://192.168.0.5:7088/udp/233.18.204.185:5140
+#EXTINF:-1 tvg-name="风云足球" tvg-logo="https://epg.deny.vip/cctv/CCTV-FYZQ.png" group-title="央视;体育" resolution="1920x1080",风云足球HD
+http://192.168.0.5:7088/udp/233.18.204.176:5140
+#EXTINF:-1 tvg-name="甘肃卫视" tvg-logo="https://epg.deny.vip/ws/gansu.png" group-title="卫视:标清" resolution="720x576",甘肃卫视
+http://192.168.0.5:7088/udp/233.18.204.137:5140
+#EXTINF:-1 tvg-name="甘肃卫视" tvg-logo="https://epg.deny.vip/ws/gansu.png" group-title="卫视;高清" resolution="1920x1080",甘肃卫视HD
+http://192.168.0.5:7088/udp/233.18.204.110:5140
+#EXTINF:-1 tvg-name="高尔夫网球" tvg-logo="https://epg.deny.vip/cctv/CCTV-GEFWQ.png" group-title="央视;高清" resolution="1920x1080",高尔夫网球HD
+http://192.168.0.5:7088/udp/233.18.204.181:5140
+#EXTINF:-1 tvg-name="广东卫视" tvg-logo="https://epg.deny.vip/ws/guangdong.png" group-title="卫视:标清" resolution="720x576",广东卫视
+http://192.168.0.5:7088/udp/233.18.204.138:5140
+#EXTINF:-1 tvg-name="广东卫视" tvg-logo="https://epg.deny.vip/ws/guangdong.png" group-title="卫视;高清;4K" resolution="3840x2160",广东卫视 4K
+http://192.168.0.5:7088/udp/233.18.204.218:5140
+#EXTINF:-1 tvg-name="广东卫视" tvg-logo="https://epg.deny.vip/ws/guangdong.png" group-title="卫视;高清" resolution="1920x1080",广东卫视HD
+http://192.168.0.5:7088/udp/233.18.204.88:5140
+#EXTINF:-1 tvg-name="广西卫视" tvg-logo="https://epg.deny.vip/ws/guangxi.png" group-title="卫视:标清" resolution="720x576",广西卫视
+http://192.168.0.5:7088/udp/233.18.204.123:5140
+#EXTINF:-1 tvg-name="广西卫视" tvg-logo="https://epg.deny.vip/ws/guangxi.png" group-title="卫视;高清" resolution="1920x1080",广西卫视HD
+http://192.168.0.5:7088/udp/233.18.204.107:5140
+#EXTINF:-1 tvg-name="贵州卫视" tvg-logo="https://epg.deny.vip/ws/guizhou.png" group-title="卫视:标清" resolution="720x576",贵州卫视
+http://192.168.0.5:7088/udp/233.18.204.144:5140
+#EXTINF:-1 tvg-name="贵州卫视" tvg-logo="https://epg.deny.vip/ws/guizhou.png" group-title="卫视;高清" resolution="1920x1080",贵州卫视HD
+http://192.168.0.5:7088/udp/233.18.204.101:5140
+#EXTINF:-1 tvg-name="海南卫视" tvg-logo="https://epg.deny.vip/ws/hainan.png" group-title="卫视:标清" resolution="720x576",海南卫视
+http://192.168.0.5:7088/udp/233.18.204.122:5140
+#EXTINF:-1 tvg-name="海南卫视" tvg-logo="https://epg.deny.vip/ws/hainan.png" group-title="卫视;高清" resolution="1920x1080",海南卫视HD
+http://192.168.0.5:7088/udp/233.18.204.102:5140
+#EXTINF:-1 tvg-name="河北卫视" tvg-logo="https://epg.deny.vip/ws/hebei.png" group-title="卫视:标清" resolution="720x576",河北卫视
+http://192.168.0.5:7088/udp/233.18.204.140:5140
+#EXTINF:-1 tvg-name="河北卫视" tvg-logo="https://epg.deny.vip/ws/hebei.png" group-title="卫视;高清" resolution="1920x1080",河北卫视HD
+http://192.168.0.5:7088/udp/233.18.204.103:5140
+#EXTINF:-1 tvg-name="河南卫视" tvg-logo="https://epg.deny.vip/ws/henan.png" group-title="卫视:标清" resolution="720x576",河南卫视
+http://192.168.0.5:7088/udp/233.18.204.145:5140
+#EXTINF:-1 tvg-name="河南卫视" tvg-logo="https://epg.deny.vip/ws/henan.png" group-title="卫视;高清" resolution="1920x1080",河南卫视HD
+http://192.168.0.5:7088/udp/233.18.204.105:5140
+#EXTINF:-1 tvg-name="黑龙江卫视" tvg-logo="https://epg.deny.vip/ws/heilongjiang.png" group-title="卫视:标清" resolution="720x576",黑龙江卫视
+http://192.168.0.5:7088/udp/233.18.204.139:5140
+#EXTINF:-1 tvg-name="黑龙江卫视" tvg-logo="https://epg.deny.vip/ws/heilongjiang.png" group-title="卫视;高清" resolution="1920x1080",黑龙江卫视HD
+http://192.168.0.5:7088/udp/233.18.204.90:5140
+#EXTINF:-1 tvg-name="湖北卫视" tvg-logo="https://epg.deny.vip/ws/hubei.png" group-title="卫视:标清" resolution="720x576",湖北卫视
+http://192.168.0.5:7088/udp/233.18.204.142:5140
+#EXTINF:-1 tvg-name="湖北卫视" tvg-logo="https://epg.deny.vip/ws/hubei.png" group-title="卫视;高清" resolution="1920x1080",湖北卫视HD
+http://192.168.0.5:7088/udp/233.18.204.92:5140
+#EXTINF:-1 tvg-name="湖南卫视" tvg-logo="https://epg.deny.vip/ws/hunan.png" group-title="卫视:标清" resolution="720x576",湖南卫视
+http://192.168.0.5:7088/udp/233.18.204.119:5140
+#EXTINF:-1 tvg-name="湖南卫视" tvg-logo="https://epg.deny.vip/ws/hunan.png" group-title="卫视;高清" resolution="1920x1080",湖南卫视HD
+http://192.168.0.5:7088/udp/233.18.204.86:5140
+#EXTINF:-1 tvg-name="吉林卫视" tvg-logo="https://epg.deny.vip/ws/jilin.png" group-title="卫视:标清" resolution="720x576",吉林卫视
+http://192.168.0.5:7088/udp/233.18.204.131:5140
+#EXTINF:-1 tvg-name="吉林卫视" tvg-logo="https://epg.deny.vip/ws/jilin.png" group-title="卫视;高清" resolution="1920x1080",吉林卫视HD
+http://192.168.0.5:7088/udp/233.18.204.108:5140
+#EXTINF:-1 tvg-name="家庭理财" tvg-logo="https://epg.deny.vip/df/家庭理财.png" group-title="标清" resolution="720x576",家庭理财
+http://192.168.0.5:7088/udp/233.18.204.157:5140
+#EXTINF:-1 tvg-name="嘉佳卡通" tvg-logo="https://epg.deny.vip/df/嘉佳卡通.png" group-title="标清;卡通" resolution="720x576",嘉佳卡通
+http://192.168.0.5:7088/udp/233.18.204.151:5140
+#EXTINF:-1 tvg-name="江苏卫视" tvg-logo="https://epg.deny.vip/ws/jiangsu.png" group-title="卫视:标清" resolution="720x576",江苏卫视
+http://192.168.0.5:7088/udp/233.18.204.120:5140
+#EXTINF:-1 tvg-name="江苏卫视" tvg-logo="https://epg.deny.vip/ws/jiangsu.png" group-title="卫视;高清;4K" resolution="3840x2160",江苏卫视4K
+http://192.168.0.5:7088/udp/233.18.204.226:5140
+#EXTINF:-1 tvg-name="江苏卫视" tvg-logo="https://epg.deny.vip/ws/jiangsu.png" group-title="卫视;高清" resolution="1920x1080",江苏卫视HD
+http://192.168.0.5:7088/udp/233.18.204.85:5140
+#EXTINF:-1 tvg-name="江西卫视" tvg-logo="https://epg.deny.vip/ws/jiangxi.png" group-title="卫视:标清" resolution="720x576",江西卫视
+http://192.168.0.5:7088/udp/233.18.204.130:5140
+#EXTINF:-1 tvg-name="江西卫视" tvg-logo="https://epg.deny.vip/ws/jiangxi.png" group-title="卫视;高清" resolution="1920x1080",江西卫视HD
+http://192.168.0.5:7088/udp/233.18.204.95:5140
+#EXTINF:-1 tvg-name="金色学堂" tvg-logo="https://epg.deny.vip/df/金色学堂.png" group-title="地方;标清" resolution="720x576",金色学堂
+http://192.168.0.5:7088/udp/233.18.204.14:5140
+#EXTINF:-1 tvg-name="金色学堂" tvg-logo="https://epg.deny.vip/df/金色学堂.png" group-title="地方;高清" resolution="1920x1080",金色学堂HD
+http://192.168.0.5:7088/udp/233.18.204.66:5140
+#EXTINF:-1 tvg-name="金鹰纪实" tvg-logo="https://epg.deny.vip/df/金鹰纪实.png" group-title="卫视;高清" resolution="1920x1080",金鹰纪实HD
+http://192.168.0.5:7088/udp/233.18.204.104:5140
+#EXTINF:-1 tvg-name="金鹰卡通" tvg-logo="https://epg.deny.vip/df/金鹰卡通.png" group-title="卫视;标清;卡通" resolution="720x576",金鹰卡通
+http://192.168.0.5:7088/udp/233.18.204.150:5140
+#EXTINF:-1 tvg-name="金鹰卡通" tvg-logo="https://epg.deny.vip/df/金鹰卡通.png" group-title="卫视;卡通;高清" resolution="1920x1080",金鹰卡通HD
+http://192.168.0.5:7088/udp/233.18.204.113:5140
+#EXTINF:-1 tvg-name="卡酷少儿" tvg-logo="https://epg.deny.vip/df/卡酷少儿.png" group-title="卫视;标清;卡通" resolution="720x576",卡酷少儿
+http://192.168.0.5:7088/udp/233.18.204.152:5140
+#EXTINF:-1 tvg-name="卡酷少儿" tvg-logo="https://epg.deny.vip/df/卡酷少儿.png" group-title="卫视;卡通;高清" resolution="1920x1080",卡酷少儿HD
+http://192.168.0.5:7088/udp/233.18.204.109:5140
+#EXTINF:-1 tvg-name="快乐垂钓" tvg-logo="https://epg.deny.vip/df/快乐垂钓.png" group-title="卫视;高清" resolution="1920x1080",快乐垂钓HD
+http://192.168.0.5:7088/udp/233.18.204.42:5140
+#EXTINF:-1 tvg-name="乐游" tvg-logo="https://epg.deny.vip/df/乐游.png" group-title="地方;高清" resolution="1920x1080",乐游HD
+http://192.168.0.5:7088/udp/233.18.204.47:5140
+#EXTINF:-1 tvg-name="辽宁卫视" tvg-logo="https://epg.deny.vip/ws/liaoning.png" group-title="卫视:标清" resolution="720x576",辽宁卫视
+http://192.168.0.5:7088/udp/233.18.204.126:5140
+#EXTINF:-1 tvg-name="辽宁卫视" tvg-logo="https://epg.deny.vip/ws/liaoning.png" group-title="卫视;高清" resolution="1920x1080",辽宁卫视HD
+http://192.168.0.5:7088/udp/233.18.204.96:5140
+#EXTINF:-1 tvg-name="内蒙古卫视" tvg-logo="https://epg.deny.vip/ws/neimeng.png" group-title="卫视:标清" resolution="720x576",内蒙古卫视
+http://192.168.0.5:7088/udp/233.18.204.141:5140
+#EXTINF:-1 tvg-name="内蒙古卫视" tvg-logo="https://epg.deny.vip/ws/neimeng.png" group-title="卫视;高清" resolution="1920x1080",内蒙古卫视HD
+http://192.168.0.5:7088/udp/233.18.204.217:5140
+#EXTINF:-1 tvg-name="宁夏卫视" tvg-logo="https://epg.deny.vip/ws/ningxia.png" group-title="卫视:标清" resolution="720x576",宁夏卫视
+http://192.168.0.5:7088/udp/233.18.204.117:5140
+#EXTINF:-1 tvg-name="宁夏卫视" tvg-logo="https://epg.deny.vip/ws/ningxia.png" group-title="卫视;高清" resolution="1920x1080",宁夏卫视HD
+http://192.168.0.5:7088/udp/233.18.204.230:5140
+#EXTINF:-1 tvg-name="女性时尚" tvg-logo="https://epg.deny.vip/cctv/CCTV-NXSS.png" group-title="央视;高清" resolution="1920x1080",女性时尚HD
+http://192.168.0.5:7088/udp/233.18.204.180:5140
+#EXTINF:-1 tvg-name="青海卫视" tvg-logo="https://epg.deny.vip/ws/qinghai.png" group-title="卫视:标清" resolution="720x576",青海卫视
+http://192.168.0.5:7088/udp/233.18.204.133:5140
+#EXTINF:-1 tvg-name="青海卫视" tvg-logo="https://epg.deny.vip/ws/qinghai.png" group-title="卫视;高清" resolution="1920x1080",青海卫视HD
+http://192.168.0.5:7088/udp/233.18.204.112:5140
+#EXTINF:-1 tvg-name="三沙卫视" tvg-logo="https://epg.deny.vip/ws/sansha.png" group-title="卫视:标清" resolution="720x576",三沙卫视
+http://192.168.0.5:7088/udp/233.18.204.149:5140
+#EXTINF:-1 tvg-name="三沙卫视" tvg-logo="https://epg.deny.vip/ws/sansha.png" group-title="卫视;高清" resolution="1920x1080",三沙卫视HD
+http://192.168.0.5:7088/udp/233.18.204.172:5140
+#EXTINF:-1 tvg-name="山东卫视" tvg-logo="https://epg.deny.vip/ws/shandong.png" group-title="卫视:标清" resolution="720x576",山东卫视
+http://192.168.0.5:7088/udp/233.18.204.125:5140
+#EXTINF:-1 tvg-name="山东卫视" tvg-logo="https://epg.deny.vip/ws/shandong.png" group-title="卫视;高清;4K" resolution="3840x2160",山东卫视4K
+http://192.168.0.5:7088/udp/233.18.204.228:5140
+#EXTINF:-1 tvg-name="山东卫视" tvg-logo="https://epg.deny.vip/ws/shandong.png" group-title="卫视;高清" resolution="1920x1080",山东卫视HD
+http://192.168.0.5:7088/udp/233.18.204.91:5140
+#EXTINF:-1 tvg-name="山西卫视" tvg-logo="https://epg.deny.vip/ws/shanxi_.png" group-title="卫视:标清" resolution="720x576",山西卫视
+http://192.168.0.5:7088/udp/233.18.204.132:5140
+#EXTINF:-1 tvg-name="山西卫视" tvg-logo="https://epg.deny.vip/ws/shanxi_.png" group-title="卫视;高清" resolution="1920x1080",山西卫视HD
+http://192.168.0.5:7088/udp/233.18.204.211:5140
+#EXTINF:-1 tvg-name="陕西卫视" tvg-logo="https://epg.deny.vip/ws/shanxi.png" group-title="卫视:标清" resolution="720x576",陕西卫视
+http://192.168.0.5:7088/udp/233.18.204.135:5140
+#EXTINF:-1 tvg-name="陕西卫视" tvg-logo="https://epg.deny.vip/ws/shanxi.png" group-title="卫视;高清" resolution="1920x1080",陕西卫视HD
+http://192.168.0.5:7088/udp/233.18.204.223:5140
+#EXTINF:-1 tvg-name="上海教育" tvg-logo="https://epg.deny.vip/df/上海教育.png" group-title="地方;高清" resolution="1920x1080",上海教育HD
+http://192.168.0.5:7088/udp/233.18.204.63:5140
+#EXTINF:-1 tvg-name="深圳卫视" tvg-logo="https://epg.deny.vip/ws/shenzhen.png" group-title="卫视:标清" resolution="720x576",深圳卫视
+http://192.168.0.5:7088/udp/233.18.204.146:5140
+#EXTINF:-1 tvg-name="深圳卫视" tvg-logo="https://epg.deny.vip/ws/shenzhen.png" group-title="卫视;高清;4K" resolution="3840x2160",深圳卫视 4K
+http://192.168.0.5:7088/udp/233.18.204.219:5140
+#EXTINF:-1 tvg-name="深圳卫视" tvg-logo="https://epg.deny.vip/ws/shenzhen.png" group-title="卫视;高清" resolution="1920x1080",深圳卫视HD
+http://192.168.0.5:7088/udp/233.18.204.89:5140
+#EXTINF:-1 tvg-name="生活时尚" tvg-logo="https://epg.deny.vip/df/生活时尚.png" group-title="地方;高清" resolution="1920x1080",生活时尚HD
+http://192.168.0.5:7088/udp/233.18.204.45:5140
+#EXTINF:-1 tvg-name="世界地理" tvg-logo="https://epg.deny.vip/cctv/CCTV-SJDL.png" group-title="央视;高清" resolution="1920x1080",世界地理HD
+http://192.168.0.5:7088/udp/233.18.204.179:5140
+#EXTINF:-1 tvg-name="四川卫视" tvg-logo="https://epg.deny.vip/ws/sichuan.png" group-title="卫视:标清" resolution="720x576",四川卫视
+http://192.168.0.5:7088/udp/233.18.204.124:5140
+#EXTINF:-1 tvg-name="四川卫视" tvg-logo="https://epg.deny.vip/ws/sichuan.png" group-title="卫视;高清;4K" resolution="3840x2160",四川卫视4K
+http://192.168.0.5:7088/udp/233.18.204.225:5140
+#EXTINF:-1 tvg-name="四川卫视" tvg-logo="https://epg.deny.vip/ws/sichuan.png" group-title="卫视;高清" resolution="1920x1080",四川卫视HD
+http://192.168.0.5:7088/udp/233.18.204.99:5140
+#EXTINF:-1 tvg-name="天津卫视" tvg-logo="https://epg.deny.vip/ws/tianjin.png" group-title="卫视:标清" resolution="720x576",天津卫视
+http://192.168.0.5:7088/udp/233.18.204.129:5140
+#EXTINF:-1 tvg-name="天津卫视" tvg-logo="https://epg.deny.vip/ws/tianjin.png" group-title="卫视;高清" resolution="1920x1080",天津卫视HD
+http://192.168.0.5:7088/udp/233.18.204.97:5140
+#EXTINF:-1 tvg-name="西藏卫视" tvg-logo="https://epg.deny.vip/ws/xizang.png" group-title="卫视:标清" resolution="720x576",西藏卫视
+http://192.168.0.5:7088/udp/233.18.204.134:5140
+#EXTINF:-1 tvg-name="西藏卫视" tvg-logo="https://epg.deny.vip/ws/xizang.png" group-title="卫视;高清" resolution="1920x1080",西藏卫视HD
+http://192.168.0.5:7088/udp/233.18.204.222:5140
+#EXTINF:-1 tvg-name="新疆卫视" tvg-logo="https://epg.deny.vip/ws/xinjiang.png" group-title="卫视:标清" resolution="720x576",新疆卫视
+http://192.168.0.5:7088/udp/233.18.204.147:5140
+#EXTINF:-1 tvg-name="新疆卫视" tvg-logo="https://epg.deny.vip/ws/xinjiang.png" group-title="卫视;高清" resolution="1920x1080",新疆卫视HD
+http://192.168.0.5:7088/udp/233.18.204.220:5140
+#EXTINF:-1 tvg-name="延边卫视" tvg-logo="https://epg.deny.vip/ws/yanbian.png" group-title="卫视:标清" resolution="720x576",延边卫视
+http://192.168.0.5:7088/udp/233.18.204.155:5140
+#EXTINF:-1 tvg-name="央视台球" tvg-logo="https://epg.deny.vip/cctv/CCTV-YSTQ.png" group-title="央视;体育" resolution="1920x1080",央视台球HD
+http://192.168.0.5:7088/udp/233.18.204.177:5140
+#EXTINF:-1 tvg-name="央视文化精品" tvg-logo="https://epg.deny.vip/cctv/CCTV-YSWHJP.png" group-title="央视;高清" resolution="1920x1080",央视文化精品HD
+http://192.168.0.5:7088/udp/233.18.204.186:5140
+#EXTINF:-1 tvg-name="早期教育" tvg-logo="https://epg.deny.vip/szpd/CETV-ZQJY.png" group-title="央视;高清" resolution="1920x1080",早期教育HD
+http://192.168.0.5:7088/udp/233.18.204.187:5140
+#EXTINF:-1 tvg-name="浙江卫视" tvg-logo="https://epg.deny.vip/ws/zhejiang.png" group-title="卫视:标清" resolution="720x576",浙江卫视
+http://192.168.0.5:7088/udp/233.18.204.121:5140
+#EXTINF:-1 tvg-name="浙江卫视" tvg-logo="https://epg.deny.vip/ws/zhejiang.png" group-title="卫视;高清" resolution="1920x1080",浙江卫视HD
+http://192.168.0.5:7088/udp/233.18.204.84:5140
+#EXTINF:-1 tvg-name="中国教育" group-title="标清" resolution="720x576",中国教育
+http://192.168.0.5:7088/udp/233.18.204.11:5140
+#EXTINF:-1 tvg-name="重庆卫视" tvg-logo="https://epg.deny.vip/ws/chongqing.png" group-title="卫视:标清" resolution="720x576",重庆卫视
+http://192.168.0.5:7088/udp/233.18.204.143:5140
+#EXTINF:-1 tvg-name="重庆卫视" tvg-logo="https://epg.deny.vip/ws/chongqing.png" group-title="卫视;高清" resolution="1920x1080",重庆卫视 HD
+http://192.168.0.5:7088/udp/233.18.204.100:5140
+#EXTINF:-1 tvg-name="央广购物" group-title="央视;标清" resolution="720x576",央广购物
+http://192.168.0.5:7088/udp/233.18.204.39:5140
+#EXTINF:-1 tvg-name="央广购物" group-title="央视;标清" resolution="720x576",央广购物
+http://192.168.0.5:7088/udp/233.18.204.15:5140
+#EXTINF:-1 tvg-name="东方购物" group-title="地方;标清" resolution="720x576",东方购物
+http://192.168.0.5:7088/udp/233.18.204.9:5140
+#EXTINF:-1 tvg-name="东方购物-1" group-title="地方;标清" resolution="720x576",东方购物-1
+http://192.168.0.5:7088/udp/233.18.204.10:5140
+#EXTINF:-1 tvg-name="东方购物-1" group-title="购物;高清" resolution="1920x1080",东方购物-1HD
+http://192.168.0.5:7088/udp/233.18.204.61:5140
+#EXTINF:-1 tvg-name="东方购物-2" group-title="购物;高清" resolution="1920x1080",东方购物-2HD
+http://192.168.0.5:7088/udp/233.18.204.62:5140
+#EXTINF:-1 tvg-name="好享购物" group-title="标清" resolution="720x576",好享购物
+http://192.168.0.5:7088/udp/233.18.204.36:5140
+#EXTINF:-1 tvg-name="百事TV广告" group-title="测试" resolution="1920x1080",百事TV广告
+http://192.168.0.5:7088/udp/233.18.204.116:5140
+#EXTINF:-1 tvg-name="天翼高清宣传片" group-title="测试;4K" resolution="3840x2160",天翼高清宣传片
+http://192.168.0.5:7088/udp/233.18.204.201:5140
